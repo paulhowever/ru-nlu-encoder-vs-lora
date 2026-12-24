@@ -1,0 +1,12 @@
+# A small distilled Russian encoder (29M parameters).
+name: rubert-tiny2
+kind: encoder
+model: cointegrated/rubert-tiny2
+revision: e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae
+dropout: 0.1
+batch_size: 32
+lr: 1.0e-4
+head_lr: 1.0e-3
+weight_decay: 0.01
+warmup_fraction: 0.1
+epochs: {0.01: 150, 0.1: 60, 0.3: 40, 1.0: 30}

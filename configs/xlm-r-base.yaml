@@ -1,0 +1,12 @@
+# The base model of the MASSIVE paper, here trained on Russian alone.
+name: xlm-r-base
+kind: encoder
+model: FacebookAI/xlm-roberta-base
+revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+dropout: 0.1
+batch_size: 32
+lr: 3.0e-5
+head_lr: 5.0e-4
+weight_decay: 0.01
+warmup_fraction: 0.1
+epochs: {0.01: 60, 0.1: 30, 0.3: 15, 1.0: 10}

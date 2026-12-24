@@ -1,0 +1,6 @@
+# The floor: intent only, no slots, trained in seconds on CPU.
+name: tfidf-logreg
+kind: tfidf
+word_ngrams: [1, 2]
+char_ngrams: [2, 5]
+alpha: 0.1  # inverse strength: C = 10

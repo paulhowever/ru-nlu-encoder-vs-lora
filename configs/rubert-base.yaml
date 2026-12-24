@@ -1,0 +1,12 @@
+# A Russian BERT.
+name: rubert-base
+kind: encoder
+model: ai-forever/ruBert-base
+revision: 05f37a2ca9e333fd18f30cd0c96c68d274793c69
+dropout: 0.1
+batch_size: 32
+lr: 3.0e-5
+head_lr: 5.0e-4
+weight_decay: 0.01
+warmup_fraction: 0.1
+epochs: {0.01: 60, 0.1: 30, 0.3: 15, 1.0: 10}
