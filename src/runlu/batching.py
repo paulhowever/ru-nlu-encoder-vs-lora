@@ -14,3 +14,8 @@ def length_bucketed_batches(lengths, batch_size: int, rng: random.Random, window
         batches += [chunk[i : i + batch_size] for i in range(0, len(chunk), batch_size)]
     rng.shuffle(batches)
     return batches
+
+
+def padded_width(longest: int, multiple: int = 8) -> int:
+    """Round up, so that a run sees a few batch widths instead of dozens."""
+    return -(-longest // multiple) * multiple

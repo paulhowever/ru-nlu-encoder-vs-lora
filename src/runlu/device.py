@@ -34,3 +34,16 @@ def gpu_memory_gib(device: torch.device) -> float | None:
     if device.type == "cuda":
         return torch.cuda.max_memory_reserved() / 2**30
     return None
+
+
+CACHE_LIMIT_GIB = 4.0
+
+
+def release_cache(device: torch.device, limit_gib: float = CACHE_LIMIT_GIB) -> None:
+    """Give cached blocks back to the system once the process holds more than the limit.
+
+    MPS keeps freed blocks for reuse, and batches of many different widths make it keep
+    more and more of them, until a machine with little memory starts to swap.
+    """
+    if device.type == "mps" and torch.mps.driver_allocated_memory() > limit_gib * 2**30:
+        torch.mps.empty_cache()

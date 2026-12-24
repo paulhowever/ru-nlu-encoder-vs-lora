@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 from runlu import data, lora
-from runlu.device import pick_device, seed_everything
+from runlu.device import CACHE_LIMIT_GIB, pick_device, seed_everything
 
 
 def plan_for(epoch_minutes: float) -> str:
@@ -46,7 +46,9 @@ def main() -> None:
         "steps": args.steps,
         "mean_step_seconds": round(seconds, 3),
         "median_step_seconds": round(statistics.median(r["step_seconds"][5:]), 3),
+        "max_step_seconds": round(max(r["step_seconds"][5:]), 3),
         "steps_per_epoch": r["steps_per_epoch"],
+        "cache_limit_gib": CACHE_LIMIT_GIB,
         "epoch_minutes": round(minutes, 1),
         "peak_gpu_gib": round(r["peak_gpu_gib"], 2),
         "plan": plan_for(minutes),

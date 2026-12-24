@@ -81,3 +81,9 @@ def test_tokenizer_keeps_the_letters_and_the_case(name):
     ids = tokenizer(text, add_special_tokens=False).input_ids
     assert tokenizer.unk_token_id not in ids
     assert tokenizer.decode(ids).strip() == text
+
+
+def test_batch_widths_are_rounded_up():
+    from runlu.batching import padded_width
+
+    assert [padded_width(n) for n in (1, 8, 9, 40, 41)] == [8, 8, 16, 40, 48]

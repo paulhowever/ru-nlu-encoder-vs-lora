@@ -8,9 +8,9 @@ import torch
 from torch.nn.functional import cross_entropy
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from runlu.batching import length_bucketed_batches
+from runlu.batching import length_bucketed_batches, padded_width
 from runlu.data import Utterance
-from runlu.device import gpu_memory_gib, seed_everything, synchronize
+from runlu.device import gpu_memory_gib, release_cache, seed_everything, synchronize
 from runlu.textform import Parse, render_answer
 
 PROMPT = "Разбери команду: {text}"
@@ -58,7 +58,7 @@ def add_lora(model, cfg: dict):
 
 def answer_loss(model, batch, pad_id: int, device) -> torch.Tensor:
     """Cross-entropy over answer tokens; logits are computed only where a label exists."""
-    width = max(len(ids) for ids, _ in batch)
+    width = padded_width(max(len(ids) for ids, _ in batch))
     ids = torch.full((len(batch), width), pad_id)
     mask = torch.zeros((len(batch), width), dtype=torch.long)
     is_answer = torch.zeros((len(batch), width), dtype=torch.bool)
@@ -118,6 +118,7 @@ def train(
             running += loss.item()
             step += 1
             peak = max(peak, gpu_memory_gib(device) or 0.0)
+            release_cache(device)
             if max_steps:
                 synchronize(device)
                 step_seconds.append(time.perf_counter() - tick)
@@ -155,6 +156,7 @@ def generate(
             [prompts[i] for i in chunk],
             return_tensors="pt",
             padding=True,
+            pad_to_multiple_of=8,
             padding_side="left",
             add_special_tokens=False,
         ).to(device)
@@ -173,4 +175,5 @@ def generate(
             chunk, tokenizer.batch_decode(new, skip_special_tokens=True), strict=True
         ):
             answers[i] = text.strip()
+        release_cache(device)
     return answers

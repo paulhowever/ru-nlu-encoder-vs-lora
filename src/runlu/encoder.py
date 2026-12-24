@@ -13,9 +13,9 @@ from torch import nn
 from torch.nn.functional import cross_entropy
 from transformers import AutoConfig, AutoModel, AutoTokenizer
 
-from runlu.batching import length_bucketed_batches
+from runlu.batching import length_bucketed_batches, padded_width
 from runlu.data import Slot, spans_from_tags
-from runlu.device import gpu_memory_gib, seed_everything
+from runlu.device import gpu_memory_gib, release_cache, seed_everything
 from runlu.textform import Parse
 
 IGNORE = -100
@@ -113,7 +113,7 @@ def _tokenize(tokenizer, sentences):
 
 
 def _pad(rows, fill: int) -> torch.Tensor:
-    width = max(len(r) for r in rows)
+    width = padded_width(max(len(r) for r in rows))
     return torch.tensor([list(r) + [fill] * (width - len(r)) for r in rows])
 
 
@@ -169,8 +169,8 @@ def train(
             scheduler.step()
             optimizer.zero_grad(set_to_none=True)
             running, batches, step = running + loss.item(), batches + 1, step + 1
-            if step % 20 == 0 or step == total:
-                peak = max(peak, gpu_memory_gib(device) or 0.0)
+            peak = max(peak, gpu_memory_gib(device) or 0.0)
+            release_cache(device, limit_gib=6.0)
         log(
             f"epoch {epoch + 1}/{epochs} loss {running / batches:.4f} "
             f"{time.perf_counter() - started:.0f}s",
