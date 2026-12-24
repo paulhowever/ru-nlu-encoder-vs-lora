@@ -197,6 +197,9 @@ def main() -> None:
     if not args.no_write:
         rows.mkdir(parents=True, exist_ok=True)
         (rows / f"{name}.json").write_text(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+    if folder.exists():  # lets the engines and exports know what these weights are
+        source = {k: row[k] for k in ("run", "seed", "train_fraction", "train_size", "config")}
+        (folder / "source.json").write_text(json.dumps(source, ensure_ascii=False, indent=2))
     if folder.exists() and not args.keep_weights and (args.no_write or args.fraction < 1.0):
         for f in folder.iterdir():  # only files this run wrote
             f.unlink()

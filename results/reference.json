@@ -1,0 +1,10 @@
+{
+  "massive_paper": {
+    "source": "FitzGerald et al., MASSIVE, arXiv 2204.08582, Tables 7, 8 and 9, row ru-RU, column XLM-R Full",
+    "model": "XLM-R Base trained on all 51 locales of MASSIVE 1.0 together",
+    "exact_match": 0.662,
+    "intent_accuracy": 0.872,
+    "slot_f1": 0.749,
+    "half_interval": {"exact_match": 0.017, "intent_accuracy": 0.012, "slot_f1": 0.006}
+  }
+}

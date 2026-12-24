@@ -1,0 +1,6 @@
+# No training: a prompt with all names and a JSON schema, served by ollama (4-bit weights).
+name: qwen2.5-3b-zeroshot
+kind: zero-shot
+model: qwen2.5:3b
+revision: 357c53fb659c
+sample: 300
