@@ -17,3 +17,13 @@ lint:
 demo:
 	uv run python -m runlu.run --config configs/rubert-tiny2.yaml --fraction 0.1 --epochs 20 \
 		--device cpu --parts test --no-write
+
+# Rebuild results.json from the saved answers, then the figures and the pages.
+.PHONY: results pages
+results:
+	uv run python -m runlu.summary
+	uv run python -m runlu.figures
+	uv run python -m runlu.render
+
+pages:
+	uv run python -m runlu.render
