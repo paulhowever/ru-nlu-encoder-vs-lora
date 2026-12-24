@@ -86,8 +86,15 @@ def decode_slots(words, word_ids, tag_ids, maps: LabelMaps) -> tuple[Slot, ...]:
     return tuple(spans_from_tags(words, tags))
 
 
+def load_tokenizer(cfg: dict, **kwargs):
+    """`tokenizer` in the config holds settings a model needs but does not ship."""
+    return AutoTokenizer.from_pretrained(
+        cfg["model"], revision=cfg["revision"], **cfg.get("tokenizer", {}), **kwargs
+    )
+
+
 def load_pretrained(cfg: dict, maps: LabelMaps, device):
-    tokenizer = AutoTokenizer.from_pretrained(cfg["model"], revision=cfg["revision"], use_fast=True)
+    tokenizer = load_tokenizer(cfg)
     kwargs = {} if cfg.get("pooler", False) else {"add_pooling_layer": False}
     body = AutoModel.from_pretrained(
         cfg["model"], revision=cfg["revision"], dtype=torch.float32, **kwargs

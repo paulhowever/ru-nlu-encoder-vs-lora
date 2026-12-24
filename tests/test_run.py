@@ -68,3 +68,23 @@ def test_row_has_what_the_brief_asks_for():
     for key in ("model", "seed", "train_size", "commit", "device", "date", "machine"):
         assert row[key] not in (None, ""), key
     json.dumps(row)
+
+
+def test_a_row_made_with_other_settings_is_not_reused(tmp_path):
+    path = tmp_path / "m-p100-s0.json"
+    cfg = {"name": "m", "lr": 1e-4}
+    assert run.already_done(path, cfg, 3) is False
+    path.write_text(json.dumps({"config": cfg, "epochs": 3, "commit": "abc"}))
+    assert run.already_done(path, cfg, 3) is True
+    for other, epochs in (({"name": "m", "lr": 2e-4}, 3), (cfg, 1)):
+        with pytest.raises(SystemExit):
+            run.already_done(path, other, epochs)
+
+
+def test_seeds_with_different_settings_are_not_averaged():
+    from runlu.summary import check_same_settings
+
+    row = {"run": "a", "config": {"lr": 1}, "epochs": 3, "train_size": 5}
+    check_same_settings([row, dict(row, run="b")])
+    with pytest.raises(SystemExit):
+        check_same_settings([row, dict(row, run="b", epochs=1)])

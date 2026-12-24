@@ -66,6 +66,14 @@ def _share(fraction: float) -> str:
     return f"p{round(fraction * 100)}"
 
 
+def check_same_settings(rows: list[dict]) -> None:
+    """Seeds are averaged only when nothing but the seed differs."""
+    for row in rows[1:]:
+        for key in ("config", "epochs", "train_size"):
+            if row[key] != rows[0][key]:
+                raise SystemExit(f"{row['run']} and {rows[0]['run']} differ in {key}")
+
+
 def build() -> dict:
     splits = data.load_splits()
     test = splits["test"]
@@ -76,6 +84,11 @@ def build() -> dict:
     rows = _rows(RUNS)
     answers: dict[tuple[str, str], list[list[Parse]]] = defaultdict(list)
     zero_shot = None
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row["name"], row["train_fraction"]].append(row)
+    for group in groups.values():
+        check_same_settings(group)
     for row in sorted(rows, key=lambda r: (r["name"], r["train_fraction"], r["seed"])):
         if row["kind"] == "zero-shot":
             zero_shot = row

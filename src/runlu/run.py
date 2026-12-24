@@ -139,6 +139,17 @@ def _run_lora(cfg, train_set, parts, seed, device, epochs, folder):
     return info, answers
 
 
+def already_done(path: Path, cfg: dict, epochs: int | None) -> bool:
+    """True if this very run has a row; a row made with other settings stops the run."""
+    if not path.exists():
+        return False
+    row = json.loads(path.read_text())
+    # Through JSON, because it turns the numeric keys of `epochs` into strings.
+    if row["config"] != json.loads(json.dumps(cfg)) or row["epochs"] != epochs:
+        raise SystemExit(f"{path} was made with other settings; remove it to train again")
+    return True
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", required=True)
@@ -159,7 +170,8 @@ def main() -> None:
     if args.sweep_lr:
         cfg["lr"], args.parts = args.sweep_lr, "dev"
         name, rows, keep_answers = f"{name}-lr{args.sweep_lr:g}", SWEEPS, False
-    if not args.no_write and (rows / f"{name}.json").exists():
+    epochs = None if cfg["kind"] == "tfidf" else args.epochs or epochs_for(cfg, args.fraction)
+    if not args.no_write and already_done(rows / f"{name}.json", cfg, epochs):
         print(f"{name}: already done")
         return
     commit = current_commit(args.allow_dirty or args.no_write)
@@ -170,13 +182,12 @@ def main() -> None:
 
     folder = MODELS / (f"tmp-{name}" if args.no_write else name)
     if cfg["kind"] == "tfidf":
-        device, epochs = "cpu", None
+        device = "cpu"
         info, answers = _run_tfidf(cfg, train_set, parts, args.seed)
     else:
         from runlu.device import pick_device
 
         device = pick_device(args.device)
-        epochs = args.epochs or epochs_for(cfg, args.fraction)
         runner = _run_encoder if cfg["kind"] == "encoder" else _run_lora
         info, answers = runner(
             cfg, train_set, parts, args.seed, device=device, epochs=epochs, folder=folder

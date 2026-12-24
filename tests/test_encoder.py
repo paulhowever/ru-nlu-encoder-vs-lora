@@ -1,7 +1,17 @@
+import pytest
 import torch
+import yaml
 
 from runlu.data import Slot, Utterance
-from runlu.encoder import IGNORE, JointEncoder, LabelMaps, align_tags, decode_slots
+from runlu.encoder import (
+    IGNORE,
+    JointEncoder,
+    LabelMaps,
+    align_tags,
+    decode_slots,
+    load_tokenizer,
+)
+from runlu.run import ROOT
 
 
 def test_label_maps_cover_only_what_training_holds():
@@ -57,3 +67,17 @@ def test_loss_ignores_masked_tags():
     some = model.loss(ids, mask, intent, torch.tensor([[IGNORE, 1, IGNORE]]))
     none = model.loss(ids, mask, intent, torch.tensor([[IGNORE, IGNORE, IGNORE]]))
     assert torch.isfinite(none) and some > none
+
+
+@pytest.mark.parametrize("name", ["xlm-r-base", "rubert-base", "rubert-tiny2"])
+def test_tokenizer_keeps_the_letters_and_the_case(name):
+    """ruBert-base ships no tokenizer settings, and the default would turn «мой» into «мои»."""
+    cfg = yaml.safe_load((ROOT / "configs" / f"{name}.yaml").read_text())
+    try:
+        tokenizer = load_tokenizer(cfg, local_files_only=True)
+    except OSError:
+        pytest.skip(f"{cfg['model']} is not downloaded")
+    text = "мой йогурт ещё Москва"
+    ids = tokenizer(text, add_special_tokens=False).input_ids
+    assert tokenizer.unk_token_id not in ids
+    assert tokenizer.decode(ids).strip() == text
