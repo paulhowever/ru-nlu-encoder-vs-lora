@@ -157,11 +157,32 @@ class LoraMlx(LoraTorch):
         return answers
 
 
+class LoraVllm(LoraTorch):
+    """The merged model in vLLM on a CUDA server; its scheduler does the batching."""
+
+    def __init__(self, folder: Path, device: str):
+        from vllm import LLM, SamplingParams
+
+        from runlu import lora
+
+        self.lib = lora
+        self.llm = LLM(model=str(folder), dtype="half", max_model_len=512, seed=0)
+        self.tokenizer = self.llm.get_tokenizer()
+        self.sampling = SamplingParams(temperature=0, max_tokens=MAX_NEW_TOKENS, stop=[lora.END])
+        self.weights = sorted(folder.glob("*.safetensors"))
+        self.types = known_types()
+
+    def raw_many(self, texts):
+        prompts = [self.lib.build_prompt(self.tokenizer, t) for t in texts]
+        return [r.outputs[0].text for r in self.llm.generate(prompts, self.sampling)]
+
+
 ENGINES = {
     "encoder-torch": EncoderTorch,
     "encoder-onnx-int8": EncoderOnnx,
     "lora-torch": LoraTorch,
     "lora-mlx": LoraMlx,
+    "lora-vllm": LoraVllm,
 }
 
 

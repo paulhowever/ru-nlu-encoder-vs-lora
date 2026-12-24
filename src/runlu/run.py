@@ -118,11 +118,14 @@ def _run_encoder(cfg, train_set, parts, seed, device, epochs, folder):
 
 
 def _run_lora(cfg, train_set, parts, seed, device, epochs, folder):
+    import torch
+
     from runlu import lora
     from runlu.device import seed_everything
 
     seed_everything(seed)
-    tokenizer, base = lora.load_base(cfg["model"], cfg["revision"], device)
+    dtype = getattr(torch, cfg.get("dtype", "bfloat16"))
+    tokenizer, base = lora.load_base(cfg["model"], cfg["revision"], device, dtype)
     model = lora.add_lora(base, cfg)
     info = lora.train(model, tokenizer, train_set, cfg, epochs, seed, device)
     model.save_pretrained(folder)
