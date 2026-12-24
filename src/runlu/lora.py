@@ -74,7 +74,7 @@ def answer_loss(model, batch, pad_id: int, device) -> torch.Tensor:
 
 
 def train(
-    model: PeftModel,
+    model,
     tokenizer,
     train_set,
     cfg: dict,
