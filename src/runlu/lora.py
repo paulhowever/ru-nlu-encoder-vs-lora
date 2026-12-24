@@ -5,7 +5,6 @@ import random
 import time
 
 import torch
-from peft import LoraConfig, PeftModel, get_peft_model
 from torch.nn.functional import cross_entropy
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -41,7 +40,10 @@ def load_base(name: str, revision: str, device, dtype=torch.bfloat16):
     return tokenizer, model.to(device)
 
 
-def add_lora(model, cfg: dict) -> PeftModel:
+def add_lora(model, cfg: dict):
+    # Imported here: serving a merged model does not need peft.
+    from peft import LoraConfig, get_peft_model
+
     return get_peft_model(
         model,
         LoraConfig(
@@ -54,7 +56,7 @@ def add_lora(model, cfg: dict) -> PeftModel:
     )
 
 
-def answer_loss(model: PeftModel, batch, pad_id: int, device) -> torch.Tensor:
+def answer_loss(model, batch, pad_id: int, device) -> torch.Tensor:
     """Cross-entropy over answer tokens; logits are computed only where a label exists."""
     width = max(len(ids) for ids, _ in batch)
     ids = torch.full((len(batch), width), pad_id)
