@@ -158,15 +158,28 @@ class LoraMlx(LoraTorch):
 
 
 class LoraVllm(LoraTorch):
-    """The merged model in vLLM on a CUDA server; its scheduler does the batching."""
+    """The merged model in vLLM; its scheduler does the batching.
+
+    On a Mac this is the vLLM-Metal plugin, run with the Python that Homebrew installs for it.
+    vLLM reserves a cache pool of the size it is allowed, so its memory is a setting, not a need.
+    """
 
     def __init__(self, folder: Path, device: str):
+        # The engine stays in this process, otherwise its memory would not be counted.
+        os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
         from vllm import LLM, SamplingParams
 
         from runlu import lora
 
         self.lib = lora
-        self.llm = LLM(model=str(folder), dtype="half", max_model_len=512, seed=0)
+        cuda = device == "cuda"
+        self.llm = LLM(
+            model=str(folder),
+            dtype="half" if cuda else "auto",
+            max_model_len=512,
+            gpu_memory_utilization=0.9 if cuda else 0.35,
+            seed=0,
+        )
         self.tokenizer = self.llm.get_tokenizer()
         self.sampling = SamplingParams(temperature=0, max_tokens=MAX_NEW_TOKENS, stop=[lora.END])
         self.weights = sorted(folder.glob("*.safetensors"))
@@ -174,7 +187,8 @@ class LoraVllm(LoraTorch):
 
     def raw_many(self, texts):
         prompts = [self.lib.build_prompt(self.tokenizer, t) for t in texts]
-        return [r.outputs[0].text for r in self.llm.generate(prompts, self.sampling)]
+        replies = self.llm.generate(prompts, self.sampling, use_tqdm=False)
+        return [r.outputs[0].text for r in replies]
 
 
 ENGINES = {
