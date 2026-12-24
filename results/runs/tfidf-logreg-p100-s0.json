@@ -1,0 +1,50 @@
+{
+  "run": "tfidf-logreg-p100-s0",
+  "name": "tfidf-logreg",
+  "kind": "tfidf",
+  "model": "tfidf-logreg",
+  "revision": "none",
+  "seed": 0,
+  "train_fraction": 1.0,
+  "train_size": 11514,
+  "commit": "c75d3342a301",
+  "device": "cpu",
+  "machine": "Apple M5, 16 GB",
+  "date": "2026-12-24",
+  "epochs": null,
+  "config": {
+    "name": "tfidf-logreg",
+    "kind": "tfidf",
+    "word_ngrams": [
+      1,
+      2
+    ],
+    "char_ngrams": [
+      2,
+      5
+    ],
+    "alpha": 0.1
+  },
+  "train_seconds": 42.04116470797453,
+  "dev": {
+    "utterances": 2033,
+    "intent_accuracy": 0.8411214953271028,
+    "slot_f1": 0.0,
+    "exact_match": 0.249877029021151,
+    "predicted_slots": 0,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "test": {
+    "utterances": 2974,
+    "intent_accuracy": 0.831876260928043,
+    "slot_f1": 0.0,
+    "exact_match": 0.25924680564895763,
+    "predicted_slots": 0,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "wall_seconds": 45.2943591249641
+}

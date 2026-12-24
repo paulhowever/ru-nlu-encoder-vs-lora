@@ -23,6 +23,7 @@ from runlu.textform import Parse, parse_answer
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "results" / "runs"
+SWEEPS = ROOT / "results" / "sweeps"
 PREDICTIONS = ROOT / "results" / "predictions"
 MODELS = Path(os.environ.get("RUNLU_MODELS", ROOT / "models"))
 
@@ -145,12 +146,17 @@ def main() -> None:
     parser.add_argument("--parts", default="dev,test")
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--no-write", action="store_true", help="print the scores only")
+    parser.add_argument("--sweep-lr", type=float, help="tuning run: this rate, scored on dev only")
     parser.add_argument("--keep-weights", action="store_true", help="keep them below 100% too")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
     name = run_name(cfg["name"], args.fraction, args.seed)
-    if not args.no_write and (RUNS / f"{name}.json").exists():
+    rows, keep_answers = RUNS, not args.no_write
+    if args.sweep_lr:
+        cfg["lr"], args.parts = args.sweep_lr, "dev"
+        name, rows, keep_answers = f"{name}-lr{args.sweep_lr:g}", SWEEPS, False
+    if not args.no_write and (rows / f"{name}.json").exists():
         print(f"{name}: already done")
         return
     commit = current_commit(args.allow_dirty or args.no_write)
@@ -174,7 +180,7 @@ def main() -> None:
         )
 
     row = base_row(cfg, args.fraction, args.seed, len(train_set), str(device), commit)
-    row |= {"epochs": epochs, "config": cfg, **info}
+    row |= {"run": name, "epochs": epochs, "config": cfg, **info}
     types = {s.type for u in splits["train"] for s in u.slots}
     for k, (parses, raw) in answers.items():
         row[k] = score_part(parts[k], parses)
@@ -183,14 +189,14 @@ def main() -> None:
                 drop_ungrounded(u.text, p, types) for u, p in zip(parts[k], parses, strict=True)
             ]
             row[f"{k}_validated"] = score_part(parts[k], checked)
-        if not args.no_write:
+        if keep_answers:
             write_predictions(
                 PREDICTIONS / f"{name}-{k}.jsonl.gz", [u.id for u in parts[k]], parses, raw
             )
     row["wall_seconds"] = time.perf_counter() - started
     if not args.no_write:
-        RUNS.mkdir(parents=True, exist_ok=True)
-        (RUNS / f"{name}.json").write_text(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+        rows.mkdir(parents=True, exist_ok=True)
+        (rows / f"{name}.json").write_text(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
     if folder.exists() and not args.keep_weights and (args.no_write or args.fraction < 1.0):
         for f in folder.iterdir():  # only files this run wrote
             f.unlink()
