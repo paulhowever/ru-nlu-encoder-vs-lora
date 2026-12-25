@@ -35,8 +35,10 @@ the archive and the size of every split.
 | Qwen3-0.6B + LoRA | writes `intent \| slot: value` | a rank 16 adapter (`peft`) |
 | qwen2.5:3b, no training | JSON under a schema with all intent and slot names | nothing |
 
-The learning rate of each trained model was picked from three values on the development set, with
-10% of the training data and one seed: the same budget for the encoders and for the language model.
+The learning rate of each trained model was picked on the development set, with 10% of the training
+data and one seed, by one rule for the encoders and the language model: three values first, then
+further values beyond the edge for as long as the best one sits there. Every value tried is in
+`results/results.json` under `sweeps`.
 There is no early stopping, and the last weights are the result. The test set was not used for any
 choice.
 

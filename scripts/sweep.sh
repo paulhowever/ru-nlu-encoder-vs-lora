@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Tuning with an equal budget: three learning rates per model, 10% of train, seed 0, dev only.
+# Tuning by one rule for every model: three learning rates, then more points beyond the edge while
+# the best one sits there (four at most). 10% of train, seed 0, dev only.
 # RUNNER is an optional prefix for every run (for example a lock on a shared GPU).
 set -u
 cd "$(dirname "$0")/.."
@@ -10,7 +11,18 @@ one() { # config rate
     --sweep-lr "$2" >"$log" 2>&1 || echo "FAILED $1 $2"
   tail -n 1 "$log"
 }
+extend() { # config
+  local lr
+  for _ in 1 2 3 4; do
+    lr=$(uv run python -m runlu.next_rate "$1")
+    [ -n "$lr" ] || return 0
+    one "$1" "$lr"
+  done
+  echo "$1: the best rate may still be at the edge"
+}
+if [ "${1:-}" = extend ]; then extend "$2"; exit; fi
 for lr in 5e-5 1e-4 3e-4; do one rubert-tiny2 "$lr"; done
 for lr in 1e-4 2e-4 5e-4; do one qwen3-0.6b-lora "$lr"; done
 for lr in 2e-5 3e-5 5e-5; do one rubert-base "$lr"; done
 for lr in 2e-5 3e-5 5e-5; do one xlm-r-base "$lr"; done
+for name in rubert-tiny2 qwen3-0.6b-lora rubert-base xlm-r-base; do extend "$name"; done
