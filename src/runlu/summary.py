@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 
-from runlu import data
+from runlu import data, errors
 from runlu.run import PREDICTIONS, ROOT, RUNS, SWEEPS, read_predictions, score_part
 from runlu.scoring import (
     METRICS,
@@ -140,6 +140,8 @@ def build() -> dict:
     }
     if zero_shot:
         results["zero_shot_sample"] = _sample_block(test, answers, zero_shot, types)
+    if errors.LABELS.exists():
+        results["errors"] = errors.counts(json.loads(errors.LABELS.read_text()))
     bench = {r["bench"]: r for r in _rows(BENCH)}
     results["cost"] = {
         k: {f: v for f, v in r.items() if f not in ("config", "test")}
