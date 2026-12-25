@@ -21,7 +21,8 @@ encoder answers in {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms on a CPU, and
 Quality is the mean of {{quality.xlm-r-base.p100.seeds|int}} training seeds for each encoder and
 {{quality.qwen3-0.6b-lora.p100.seeds|int}} for LoRA. The last four columns are one seed on one laptop, {{cost.rubert-base-cpu.machine|text}};
 the exact match is measured again there, because the fastest engines use smaller weights. All engines
-are in the [report](docs/report.md#cost-of-one-request).
+are in the [report](docs/report.md#cost-of-one-request). Brackets below are intervals over the choice of test
+commands.
 
 - **Accuracy:** ruBert-base minus LoRA in exact match is
   {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} points

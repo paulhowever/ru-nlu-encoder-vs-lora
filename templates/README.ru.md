@@ -22,7 +22,8 @@
 энкодер и {{quality.qwen3-0.6b-lora.p100.seeds|int}} на LoRA. Последние четыре столбца: один seed и один
 ноутбук, {{cost.rubert-base-cpu.machine|text}}. Точное совпадение там измерено заново, потому что самые
 быстрые движки работают со сжатыми весами. Все движки есть в
-[отчёте](docs/report.md#cost-of-one-request) (на английском).
+[отчёте](docs/report.md#cost-of-one-request) (на английском). В скобках ниже: интервалы по выбору
+тестовых команд.
 
 - **Точность.** Разность точного совпадения ruBert-base и LoRA:
   {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} п. п.

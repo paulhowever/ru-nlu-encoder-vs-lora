@@ -21,7 +21,8 @@ encoder answers in 2.3 ms on a CPU, and the LLM needs 49 ms on a GPU.
 Quality is the mean of 3 training seeds for each encoder and
 3 for LoRA. The last four columns are one seed on one laptop, Apple M5, 16 GB;
 the exact match is measured again there, because the fastest engines use smaller weights. All engines
-are in the [report](docs/report.md#cost-of-one-request).
+are in the [report](docs/report.md#cost-of-one-request). Brackets below are intervals over the choice of test
+commands.
 
 - **Accuracy:** ruBert-base minus LoRA in exact match is
   0.0 points
