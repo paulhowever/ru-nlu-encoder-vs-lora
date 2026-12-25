@@ -1,0 +1,91 @@
+{
+  "run": "qwen3-0.6b-lora-p30-s2",
+  "name": "qwen3-0.6b-lora",
+  "kind": "lora",
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "seed": 2,
+  "train_fraction": 0.3,
+  "train_size": 3454,
+  "commit": "19d36a7966dd",
+  "device": "mps",
+  "machine": "Apple M5, 16 GB",
+  "date": "2026-12-25",
+  "epochs": 5,
+  "config": {
+    "name": "qwen3-0.6b-lora",
+    "kind": "lora",
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "dtype": "bfloat16",
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "batch_size": 16,
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.05,
+    "epochs": {
+      "0.01": 20,
+      "0.1": 8,
+      "0.3": 5,
+      "1.0": 3
+    }
+  },
+  "steps": 1080,
+  "train_seconds": 571.3877264579969,
+  "peak_gpu_gib": 10.433303833007812,
+  "weights_sha256": "148b069f53a36d30c30257004f63b70cb3e70076d6a15cf376808e7728bf41ae",
+  "dev_seconds": 48.87895566700172,
+  "test_seconds": 69.46898454199982,
+  "dev": {
+    "utterances": 2033,
+    "intent_accuracy": 0.8465322183964584,
+    "slot_f1": 0.7258343634116193,
+    "exact_match": 0.6217412690605018,
+    "predicted_slots": 2037,
+    "invented_slots": 4,
+    "invented_share": 0.0019636720667648502,
+    "not_a_substring": 3
+  },
+  "dev_validated": {
+    "utterances": 2033,
+    "intent_accuracy": 0.8465322183964584,
+    "slot_f1": 0.727633209417596,
+    "exact_match": 0.6237088047220856,
+    "predicted_slots": 2027,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "test": {
+    "utterances": 2974,
+    "intent_accuracy": 0.8456624075319435,
+    "slot_f1": 0.7280185482432674,
+    "exact_match": 0.6271015467383995,
+    "predicted_slots": 2795,
+    "invented_slots": 6,
+    "invented_share": 0.002146690518783542,
+    "not_a_substring": 4
+  },
+  "test_validated": {
+    "utterances": 2974,
+    "intent_accuracy": 0.8456624075319435,
+    "slot_f1": 0.729579982126899,
+    "exact_match": 0.6281102891728312,
+    "predicted_slots": 2783,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "wall_seconds": 699.145715374998
+}
