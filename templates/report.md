@@ -139,3 +139,91 @@ than the choice of test commands explains.
 | XLM-R base | {{quality.xlm-r-base.p1.exact_match.mean|pct}} | {{quality.xlm-r-base.p10.exact_match.mean|pct}} | {{quality.xlm-r-base.p30.exact_match.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
 | Qwen3-0.6B + LoRA, as generated | {{quality.qwen3-0.6b-lora.p1.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora.p10.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora.p30.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora.p100.exact_match.mean|pct}} |
 | Qwen3-0.6B + LoRA, validated | {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p30.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} |
+
+## Cost of one request
+
+One engine at a time, alone on the machine ({{cost.rubert-base-cpu.machine|text}}). A request is text in, checked answer out, with
+tokenizing and the validator inside the timer. The first two columns come from {{cost.rubert-base-cpu.single_requests|int}} single requests sent one
+after another; requests per second from the whole test set in batches of {{cost.rubert-base-cpu.batch_size|int}}.
+
+| Model | Engine | Median, ms | 95th percentile, ms | Requests per second | Peak memory, GiB | Weights, MB | Exact match, % | Load average | Pages read from swap |
+|---|---|---|---|---|---|---|---|---|---|
+| rubert-tiny2 | PyTorch, CPU | {{cost.rubert-tiny2-cpu.p50_ms|ms}} | {{cost.rubert-tiny2-cpu.p95_ms|ms}} | {{cost.rubert-tiny2-cpu.requests_per_second|int}} | {{cost.rubert-tiny2-cpu.peak_memory_gib|gib}} | {{cost.rubert-tiny2-cpu.weights_mb|int}} | {{cost.rubert-tiny2-cpu.exact_match|pct}} | {{cost.rubert-tiny2-cpu.load_average_before|gib}} | {{cost.rubert-tiny2-cpu.swapped_in_pages_while_measuring|int}} |
+| rubert-tiny2 | ONNX int8, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} | {{cost.rubert-tiny2-onnx-int8-cpu.p95_ms|ms}} | {{cost.rubert-tiny2-onnx-int8-cpu.requests_per_second|int}} | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} | {{cost.rubert-tiny2-onnx-int8-cpu.weights_mb|int}} | {{cost.rubert-tiny2-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.load_average_before|gib}} | {{cost.rubert-tiny2-onnx-int8-cpu.swapped_in_pages_while_measuring|int}} |
+| rubert-tiny2 | PyTorch, GPU | {{cost.rubert-tiny2-mps.p50_ms|ms}} | {{cost.rubert-tiny2-mps.p95_ms|ms}} | {{cost.rubert-tiny2-mps.requests_per_second|int}} | {{cost.rubert-tiny2-mps.peak_memory_gib|gib}} | {{cost.rubert-tiny2-mps.weights_mb|int}} | {{cost.rubert-tiny2-mps.exact_match|pct}} | {{cost.rubert-tiny2-mps.load_average_before|gib}} | {{cost.rubert-tiny2-mps.swapped_in_pages_while_measuring|int}} |
+| ruBert-base | PyTorch, CPU | {{cost.rubert-base-cpu.p50_ms|ms}} | {{cost.rubert-base-cpu.p95_ms|ms}} | {{cost.rubert-base-cpu.requests_per_second|int}} | {{cost.rubert-base-cpu.peak_memory_gib|gib}} | {{cost.rubert-base-cpu.weights_mb|int}} | {{cost.rubert-base-cpu.exact_match|pct}} | {{cost.rubert-base-cpu.load_average_before|gib}} | {{cost.rubert-base-cpu.swapped_in_pages_while_measuring|int}} |
+| ruBert-base | ONNX int8, CPU | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} | {{cost.rubert-base-onnx-int8-cpu.p95_ms|ms}} | {{cost.rubert-base-onnx-int8-cpu.requests_per_second|int}} | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} | {{cost.rubert-base-onnx-int8-cpu.weights_mb|int}} | {{cost.rubert-base-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-base-onnx-int8-cpu.load_average_before|gib}} | {{cost.rubert-base-onnx-int8-cpu.swapped_in_pages_while_measuring|int}} |
+| ruBert-base | PyTorch, GPU | {{cost.rubert-base-mps.p50_ms|ms}} | {{cost.rubert-base-mps.p95_ms|ms}} | {{cost.rubert-base-mps.requests_per_second|int}} | {{cost.rubert-base-mps.peak_memory_gib|gib}} | {{cost.rubert-base-mps.weights_mb|int}} | {{cost.rubert-base-mps.exact_match|pct}} | {{cost.rubert-base-mps.load_average_before|gib}} | {{cost.rubert-base-mps.swapped_in_pages_while_measuring|int}} |
+| XLM-R base | PyTorch, CPU | {{cost.xlm-r-base-cpu.p50_ms|ms}} | {{cost.xlm-r-base-cpu.p95_ms|ms}} | {{cost.xlm-r-base-cpu.requests_per_second|int}} | {{cost.xlm-r-base-cpu.peak_memory_gib|gib}} | {{cost.xlm-r-base-cpu.weights_mb|int}} | {{cost.xlm-r-base-cpu.exact_match|pct}} | {{cost.xlm-r-base-cpu.load_average_before|gib}} | {{cost.xlm-r-base-cpu.swapped_in_pages_while_measuring|int}} |
+| XLM-R base | ONNX int8, CPU | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} | {{cost.xlm-r-base-onnx-int8-cpu.p95_ms|ms}} | {{cost.xlm-r-base-onnx-int8-cpu.requests_per_second|int}} | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} | {{cost.xlm-r-base-onnx-int8-cpu.weights_mb|int}} | {{cost.xlm-r-base-onnx-int8-cpu.exact_match|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.load_average_before|gib}} | {{cost.xlm-r-base-onnx-int8-cpu.swapped_in_pages_while_measuring|int}} |
+| XLM-R base | PyTorch, GPU | {{cost.xlm-r-base-mps.p50_ms|ms}} | {{cost.xlm-r-base-mps.p95_ms|ms}} | {{cost.xlm-r-base-mps.requests_per_second|int}} | {{cost.xlm-r-base-mps.peak_memory_gib|gib}} | {{cost.xlm-r-base-mps.weights_mb|int}} | {{cost.xlm-r-base-mps.exact_match|pct}} | {{cost.xlm-r-base-mps.load_average_before|gib}} | {{cost.xlm-r-base-mps.swapped_in_pages_while_measuring|int}} |
+| Qwen3-0.6B + LoRA | PyTorch, GPU | {{cost.qwen3-0.6b-lora-mps.p50_ms|ms}} | {{cost.qwen3-0.6b-lora-mps.p95_ms|ms}} | {{cost.qwen3-0.6b-lora-mps.requests_per_second|int}} | {{cost.qwen3-0.6b-lora-mps.peak_memory_gib|gib}} | {{cost.qwen3-0.6b-lora-mps.weights_mb|int}} | {{cost.qwen3-0.6b-lora-mps.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mps.load_average_before|gib}} | {{cost.qwen3-0.6b-lora-mps.swapped_in_pages_while_measuring|int}} |
+| Qwen3-0.6B + LoRA | MLX, 4-bit weights, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} | {{cost.qwen3-0.6b-lora-mlx-4bit.p95_ms|ms}} | {{cost.qwen3-0.6b-lora-mlx-4bit.requests_per_second|int}} | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} | {{cost.qwen3-0.6b-lora-mlx-4bit.weights_mb|int}} | {{cost.qwen3-0.6b-lora-mlx-4bit.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.load_average_before|gib}} | {{cost.qwen3-0.6b-lora-mlx-4bit.swapped_in_pages_while_measuring|int}} |
+| Qwen3-0.6B + LoRA | vLLM-Metal, GPU | {{cost.qwen3-0.6b-lora-vllm.p50_ms|ms}} | {{cost.qwen3-0.6b-lora-vllm.p95_ms|ms}} | {{cost.qwen3-0.6b-lora-vllm.requests_per_second|int}} | {{cost.qwen3-0.6b-lora-vllm.peak_memory_gib|gib}} | {{cost.qwen3-0.6b-lora-vllm.weights_mb|int}} | {{cost.qwen3-0.6b-lora-vllm.exact_match|pct}} | {{cost.qwen3-0.6b-lora-vllm.load_average_before|gib}} | {{cost.qwen3-0.6b-lora-vllm.swapped_in_pages_while_measuring|int}} |
+
+- All rows are seed 0. Exact match is measured again in each engine, so it shows what the smaller
+  weights cost.
+- «Pages read from swap» counts the whole system during the test. A page is 16 KB, so even the
+  largest value is under 100 MB over minutes of work.
+- Peak memory is the footprint of the process and includes the caches of the engine. MLX runs with a
+  1 GiB cache limit; without one its cache pushed the peak several times higher. vLLM reserves a pool of the size it is
+  given, so its number is a setting rather than a need.
+- vLLM starts to pay off when many requests come at once. A Mac shows little of that; a CUDA
+  server was not measured.
+
+![Exact match and the time of one request](img/cost.en.png)
+
+## A larger model without training
+
+`qwen2.5:3b` through ollama got the names of all intents and slots, a JSON schema, and the instruction
+to copy the words exactly. It answered a fixed sample of {{zero_shot_sample.size|int}} test commands. The other rows are the trained
+models on the same commands.
+
+| Model | Intent accuracy | Slot F1 | Exact match | Invented slots |
+|---|---|---|---|---|
+| qwen2.5:3b, no training | {{zero_shot_sample.qwen2.5-3b-zeroshot.intent_accuracy.mean|pct}} | {{zero_shot_sample.qwen2.5-3b-zeroshot.slot_f1.mean|pct}} | {{zero_shot_sample.qwen2.5-3b-zeroshot.exact_match.mean|pct}} | {{zero_shot_sample.qwen2.5-3b-zeroshot.invented_slots|int}} of {{zero_shot_sample.qwen2.5-3b-zeroshot.predicted_slots|int}} |
+| qwen2.5:3b, no training, validated | {{zero_shot_sample.qwen2.5-3b-zeroshot-validated.intent_accuracy.mean|pct}} | {{zero_shot_sample.qwen2.5-3b-zeroshot-validated.slot_f1.mean|pct}} | {{zero_shot_sample.qwen2.5-3b-zeroshot-validated.exact_match.mean|pct}} | {{zero_shot_sample.qwen2.5-3b-zeroshot-validated.invented_slots|int}} of {{zero_shot_sample.qwen2.5-3b-zeroshot-validated.predicted_slots|int}} |
+| Qwen3-0.6B + LoRA, validated | {{zero_shot_sample.qwen3-0.6b-lora-validated.intent_accuracy.mean|pct}} | {{zero_shot_sample.qwen3-0.6b-lora-validated.slot_f1.mean|pct}} | {{zero_shot_sample.qwen3-0.6b-lora-validated.exact_match.mean|pct}} | {{zero_shot_sample.qwen3-0.6b-lora-validated.invented_slots|int}} of {{zero_shot_sample.qwen3-0.6b-lora-validated.predicted_slots|int}} |
+| ruBert-base | {{zero_shot_sample.rubert-base.intent_accuracy.mean|pct}} | {{zero_shot_sample.rubert-base.slot_f1.mean|pct}} | {{zero_shot_sample.rubert-base.exact_match.mean|pct}} | {{zero_shot_sample.rubert-base.invented_slots|int}} of {{zero_shot_sample.rubert-base.predicted_slots|int}} |
+| XLM-R base | {{zero_shot_sample.xlm-r-base.intent_accuracy.mean|pct}} | {{zero_shot_sample.xlm-r-base.slot_f1.mean|pct}} | {{zero_shot_sample.xlm-r-base.exact_match.mean|pct}} | {{zero_shot_sample.xlm-r-base.invented_slots|int}} of {{zero_shot_sample.xlm-r-base.predicted_slots|int}} |
+
+Most of its «invented» values are not nonsense. It writes «08:00» for «восемь утра» and «томск» for
+«томске». The task asks for the words of the command, so these count as errors, but the score says as
+much about the format as about understanding. One prompt was tried, without examples; a better one
+may do better.
+
+## Against the MASSIVE paper
+
+The authors of the dataset report XLM-R base on ru-RU (arXiv 2204.08582, Tables 7, 8 and 9).
+
+| | Intent accuracy | Slot F1 | Exact match |
+|---|---|---|---|
+| Paper | {{reference.massive_paper.intent_accuracy|pct}} | {{reference.massive_paper.slot_f1|pct}} | {{reference.massive_paper.exact_match|pct}} |
+| Here, mean of the seeds | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
+
+The two setups differ: the paper trained one model on all 51 locales and searched over many more
+settings, here one model saw Russian only. The row is a check that the code is sound, not a claim to
+beat the paper.
+
+## Fifty errors read by hand
+
+On {{errors.commands_with_an_error|int}} of the {{data.test|int}} test commands at least one of two models is wrong: ruBert-base and LoRA after the
+validator, both seed 0 and full training data. A random {{errors.sample|int}} of them were read. Both models are wrong on
+{{errors.both|int}}, only the encoder on {{errors.encoder_only|int}}, only LoRA on {{errors.lora_only|int}}.
+
+| Main cause | Commands | Example |
+|---|---|---|
+| The reference is wrong, incomplete or one of several fair readings | {{errors.classes.doubtful_label|int}} | «очистить данные» is labelled `audio_volume_mute` |
+| Right words, wrong slot type | {{errors.classes.slot_type|int}} | «яндекс go» is a `transport_type`; the encoder split it, LoRA called it an agency |
+| A value with a word too many, too few, or split | {{errors.classes.slot_border|int}} | «хип хоп девяностых» lost «девяностых» to `time` |
+| Wrong intent for a clear command | {{errors.classes.intent|int}} | «я ненавижу эту песню»: LoRA answered `music_likeness` |
+| Too short or too odd to read one way | {{errors.classes.vague_command|int}} | «включи», «тема» |
+| A slot absent, or one that should not be there | {{errors.classes.slot_missed_or_extra|int}} | «какие координаты экватора»: LoRA left out «экватора» |
+
+One person read them and gave each command one class, so the counts are a judgement. The largest
+class is the labels themselves: part of the gap to a full score cannot be closed by a better model.
+The classes are in `results/errors.json`; `python -m runlu.errors` prints the commands with all three
+answers.
+
+What an invented slot looks like after full training: «песо» became «песло», and «руслайн» became
+«руслайн я в яости». The validator drops both.
