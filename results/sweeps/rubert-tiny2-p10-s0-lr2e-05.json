@@ -1,0 +1,48 @@
+{
+  "run": "rubert-tiny2-p10-s0-lr2e-05",
+  "name": "rubert-tiny2",
+  "kind": "encoder",
+  "model": "cointegrated/rubert-tiny2",
+  "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "seed": 0,
+  "train_fraction": 0.1,
+  "train_size": 1151,
+  "commit": "7b9b32a7f1ac",
+  "device": "mps",
+  "machine": "Apple M5, 16 GB",
+  "date": "2026-12-25",
+  "epochs": 60,
+  "config": {
+    "name": "rubert-tiny2",
+    "kind": "encoder",
+    "model": "cointegrated/rubert-tiny2",
+    "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+    "dropout": 0.1,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "head_lr": 0.001,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "epochs": {
+      "0.01": 150,
+      "0.1": 60,
+      "0.3": 40,
+      "1.0": 30
+    }
+  },
+  "steps": 2160,
+  "train_seconds": 41.64229191600043,
+  "peak_gpu_gib": 1.0797882080078125,
+  "weights_sha256": "c8e89ae8af5ddc5b25b574be45de31588995bf8ab92175f27c85db229465ea30",
+  "dev": {
+    "utterances": 2033,
+    "intent_accuracy": 0.7771765863256271,
+    "slot_f1": 0.5977398413080067,
+    "exact_match": 0.47270044269552386,
+    "predicted_slots": 2151,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "wall_seconds": 47.75828187500065
+}
