@@ -13,3 +13,4 @@ __pycache__/
 *.tar.gz
 .DS_Store
 results/logs/export-*.log
+results/logs/*smoke*.log

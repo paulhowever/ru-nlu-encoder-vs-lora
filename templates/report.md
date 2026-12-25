@@ -166,7 +166,7 @@ seeds together:
 
 ## Cost of one request
 
-One engine at a time, alone on the machine ({{cost.rubert-base-cpu.machine|text}}). A request is text in, checked answer out, with
+One engine at a time, with no other test or training running ({{cost.rubert-base-cpu.machine|text}}). A request is text in, checked answer out, with
 tokenizing and the validator inside the timer. The first two columns come from {{cost.rubert-base-cpu.single_requests|int}} single requests sent one
 after another; requests per second from the whole test set in batches of {{cost.rubert-base-cpu.batch_size|int}}, except for vLLM, which gets
 all commands at once and makes its own batches.

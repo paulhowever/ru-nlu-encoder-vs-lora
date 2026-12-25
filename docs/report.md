@@ -166,7 +166,7 @@ seeds together:
 
 ## Cost of one request
 
-One engine at a time, alone on the machine (Apple M5, 16 GB). A request is text in, checked answer out, with
+One engine at a time, with no other test or training running (Apple M5, 16 GB). A request is text in, checked answer out, with
 tokenizing and the validator inside the timer. The first two columns come from 300 single requests sent one
 after another; requests per second from the whole test set in batches of 32, except for vLLM, which gets
 all commands at once and makes its own batches.

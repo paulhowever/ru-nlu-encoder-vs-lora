@@ -1,6 +1,8 @@
+import json
+
 import pytest
 
-from runlu import errors
+from runlu import data, errors
 from runlu.data import Slot
 from runlu.textform import Parse
 
@@ -31,3 +33,14 @@ def test_counts_refuse_labels_of_another_sample(monkeypatch):
     labels["classes"].pop("3")
     with pytest.raises(SystemExit):
         errors.counts(labels)
+    labels["counts"] = counted
+    assert errors.counts_or_saved(labels) == counted
+
+
+@pytest.mark.skipif(not data.archive_path().exists(), reason="run `make data` first")
+def test_saved_counts_are_the_counts_of_the_labels():
+    labels = json.loads(errors.LABELS.read_text())
+    try:
+        assert errors.counts(labels) == labels["counts"]
+    except errors.StaleSample:
+        pytest.skip("the models were trained again")

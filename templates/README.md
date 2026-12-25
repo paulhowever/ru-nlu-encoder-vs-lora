@@ -38,7 +38,8 @@ commands.
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} that are not in the command. A few lines of code
   catch them. With {{data.subset_sizes.p1|int}} training commands it was {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}% of its values. An encoder cannot invent any.
 - **Not done:** a larger LLM (Qwen3-1.7B) and a CUDA server with vLLM, for which a
-  [script](kaggle/qwen3_1p7b_lora_vllm.py) is ready but was not run; real speech and recognition errors.
+  [script](kaggle/qwen3_1p7b_lora_vllm.py) is ready but was not run; real speech and recognition errors; a wide search of settings (only the
+  learning rate and, on the smallest set, the length of training were searched, with one seed).
 
 Training was planned after a timed trial: LoRA fitted into the time limit, so plan A was used, the full
 one with {{quality.qwen3-0.6b-lora.p100.seeds|int}} LoRA seeds. This is a personal project of
@@ -98,7 +99,7 @@ scripts/bench.sh                             # speed and memory; keep the machin
 make results                                 # results.json, figures, pages
 ```
 
-The vLLM row stays as it is: to repeat it, install the Homebrew formula `vllm-metal` and delete
+The report keeps the error reading of the original runs. The vLLM row stays as it is: to repeat it, install the Homebrew formula `vllm-metal` and delete
 `results/bench/qwen3-0.6b-lora-vllm.json` too. The speed script is written for a Mac.
 
 ## What is where

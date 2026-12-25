@@ -60,6 +60,8 @@ def merge(folder: Path, out: Path) -> Path:
 def to_mlx(folder: Path, out: Path, bits: int | None) -> Path:
     from mlx_lm import convert
 
+    if (out / "source.json").exists():  # an earlier export; `convert` refuses to replace it
+        shutil.rmtree(out)
     convert(str(folder), str(out), quantize=bool(bits), q_bits=bits, dtype="bfloat16")
     shutil.copy(folder / "source.json", out / "source.json")
     return out

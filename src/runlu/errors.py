@@ -48,12 +48,25 @@ def sample(encoder: str, lora: str) -> tuple[list[dict], int]:
     return [wrong[i] for i in picked], len(wrong)
 
 
+class StaleSample(SystemExit):
+    """The models were trained again, so the commands that were read are not their errors."""
+
+
+def counts_or_saved(labels: dict) -> dict:
+    """After a new training run: the counts of the answers that were read, with a warning."""
+    try:
+        return counts(labels)
+    except StaleSample as stale:
+        print(f"WARNING: {stale}; the report keeps the counts of the runs that were read")
+        return labels["counts"]
+
+
 def counts(labels: dict) -> dict:
     """Checks the labelled file against the answers and counts classes."""
     rows, total = sample(labels["encoder"], labels["lora"])
     given = labels["classes"]
     if set(given) != {r["id"] for r in rows}:
-        raise SystemExit("results/errors.json is not about the sample these answers give")
+        raise StaleSample("results/errors.json is not about the sample these answers give")
     unknown = set(given.values()) - set(labels["meaning"])
     if unknown:
         raise SystemExit(f"classes without a meaning: {sorted(unknown)}")

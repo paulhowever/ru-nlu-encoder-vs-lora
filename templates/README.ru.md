@@ -33,14 +33,15 @@
   В самых быстрых движках ruBert-base впереди, потому что LoRA теряет точность на четырёхбитных весах:
   разность {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] п. п.
 - **LoRA выигрывает, когда разметки мало.** На {{data.subset_sizes.p1|int}} обучающих командах у неё
-  {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% точных совпадений, у лучшего энкодера, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. На {{data.subset_sizes.p10|int}} командах
+  {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% точных совпадений, у лучшего энкодера, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. На {{data.subset_sizes.p10|int}} команде
   разность ruBert-base и LoRA {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п., XLM-R и LoRA {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п.
 - **Выдуманные значения.** {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} из
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} значений слотов, которые написала LoRA, в команде
   нет. Их отсекает короткая проверка в коде. При
   {{data.subset_sizes.p1|int}} обучающих командах таких значений было {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}%. Энкодер выдумать значение не может.
 - **Не сделано:** LLM крупнее (Qwen3-1.7B) и сервер с CUDA и vLLM. [Скрипт](kaggle/qwen3_1p7b_lora_vllm.py)
-  готов, но не запускался. Живая речь и ошибки распознавания не проверялись.
+  готов, но не запускался. Живая речь и ошибки распознавания не проверялись. Широкого подбора настроек
+  не было: искали только скорость обучения и, для самого малого набора, длину обучения, с одним seed.
 
 План выбран после пробного замера: обучение LoRA уложилось в лимит времени, поэтому выполнен план A,
 полный, с {{quality.qwen3-0.6b-lora.p100.seeds|int}} seed для LoRA. Это личный проект, сделанный в
@@ -68,7 +69,7 @@
   работает на процессоре и занимает {{cost.rubert-base-onnx-int8-cpu.weights_mb|int}} МБ на диске.
 - **Важнее всего скорость:** rubert-tiny2. Ответ за {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} мс, но точность ниже.
 - **Разметки очень мало:** LoRA, если задержка терпима. Но разметка даёт гораздо больше, чем выбор модели:
-  с {{data.subset_sizes.p1|int}} до {{data.subset_sizes.p10|int}} команд LoRA вырастает с {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% до {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}}%.
+  с {{data.subset_sizes.p1|int}} до {{data.subset_sizes.p10|int}} команды LoRA вырастает с {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% до {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}}%.
 - **Разметки нет совсем:** `qwen2.5:3b` с одним промптом дала
   {{zero_shot_sample.qwen2.5-3b-zeroshot.exact_match.mean|pct}}% точных совпадений на
   {{zero_shot_sample.size|int}} командах. Большую часть слотов она пропускает, а
@@ -95,12 +96,12 @@ for m in rubert-tiny2 rubert-base xlm-r-base qwen3-0.6b-lora; do
   rm results/runs/$m-p100-s0.json
   scripts/train.sh $m 1.0 0                  # <конфиг> <доля данных> <seed>...
 done
-scripts/export.sh                            # ONNX int8, LoRA с влитым адаптером, MLX 4-bit
+scripts/export.sh                            # ONNX int8, модель с влитым адаптером LoRA, MLX 4-bit
 scripts/bench.sh                             # скорость и память; машина должна быть свободна
 make results                                 # results.json, графики, страницы
 ```
 
-Строка vLLM остаётся прежней: чтобы повторить и её, установите формулу Homebrew `vllm-metal` и удалите
+Разбор ошибок в отчёте останется от исходных запусков. Строка vLLM остаётся прежней: чтобы повторить и её, установите формулу Homebrew `vllm-metal` и удалите
 `results/bench/qwen3-0.6b-lora-vllm.json`. Скрипт замера скорости написан для Mac.
 
 ## Что где лежит

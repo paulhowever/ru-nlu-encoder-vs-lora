@@ -1,7 +1,8 @@
 # Model card: Qwen3-0.6B LoRA adapter for Russian commands
 
 The weights are **not published**. This card describes what `scripts/train.sh qwen3-0.6b-lora 1.0 0`
-makes, so that anyone who trains it knows what they get. The SHA-256 of each adapter is in
+makes, so that anyone who trains it knows what they get. (Delete `results/runs/qwen3-0.6b-lora-p100-s0.json`
+first: a run that has a row is skipped.) The SHA-256 of each adapter is in
 `results/results.json`.
 
 | | |

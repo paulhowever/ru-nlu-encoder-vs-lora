@@ -61,5 +61,20 @@
   "16273": "doubtful_label",
   "16851": "vague_command",
   "16974": "slot_type"
+ },
+ "counts": {
+  "commands_with_an_error": 1192,
+  "sample": 50,
+  "encoder_only": 8,
+  "lora_only": 8,
+  "both": 34,
+  "classes": {
+   "doubtful_label": 16,
+   "slot_type": 9,
+   "slot_border": 7,
+   "intent": 7,
+   "vague_command": 6,
+   "slot_missed_or_extra": 5
+  }
  }
 }
