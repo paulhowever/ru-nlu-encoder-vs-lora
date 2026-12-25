@@ -2,7 +2,7 @@ import sys
 
 import pytest
 
-from runlu.bench import measure, peak_footprint_gib, percentile
+from runlu.bench import measure, peak_footprint_gib, percentile, read_vm_stat
 from runlu.data import Slot, Utterance
 from runlu.textform import Parse
 
@@ -46,3 +46,8 @@ def test_peak_footprint_grows_with_a_real_allocation():
     block = bytearray(b"x" * (300 << 20))
     assert peak_footprint_gib() - before > 0.25
     del block
+
+
+def test_swap_reads_are_taken_from_the_right_line():
+    text = "Pages free: 10.\nSwapins:                 12345.\nSwapouts:                   99.\n"
+    assert read_vm_stat(text) == 12345

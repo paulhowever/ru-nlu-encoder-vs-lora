@@ -21,6 +21,7 @@ from runlu.textform import Parse
 URL = "http://localhost:11434"
 SAMPLE_SEED = 2026
 
+CONTEXT = 2048
 SYSTEM = """Ты разбираешь короткие русские команды голосового помощника.
 Выбери одно намерение (intent) и найди слоты (slots).
 Значение слота — слова команды, скопированные дословно, в той же форме и в том же порядке.
@@ -85,7 +86,7 @@ def main() -> None:
     types = sorted({s.type for u in splits["train"] for s in u.slots})
     sample = fixed_sample(splits["test"], cfg["sample"])[: args.limit]
     system = SYSTEM.format(intents=", ".join(intents), types=", ".join(types))
-    started, raw = time.perf_counter(), []
+    started, raw, prompt_tokens, cut = time.perf_counter(), [], 0, 0
     for u in sample:
         reply = _post(
             "/api/chat",
@@ -97,16 +98,22 @@ def main() -> None:
                 ],
                 "format": answer_schema(intents, types),
                 "stream": False,
-                "options": {"temperature": 0, "seed": 0, "num_ctx": 2048, "num_predict": 256},
+                "options": {"temperature": 0, "seed": 0, "num_ctx": CONTEXT, "num_predict": 256},
             },
         )
         raw.append(reply["message"]["content"])
+        prompt_tokens = max(prompt_tokens, reply["prompt_eval_count"])
+        cut += reply.get("done_reason") == "length"
+        if prompt_tokens + 256 > CONTEXT:
+            raise SystemExit(f"a prompt of {prompt_tokens} tokens does not fit the context")
     wall = time.perf_counter() - started
     parses = [read_json_answer(r) for r in raw]
     checked = [drop_ungrounded(u.text, p, set(types)) for u, p in zip(sample, parses, strict=True)]
     row = base_row(cfg, 0.0, 0, 0, "ollama (Metal)", commit)
     row |= {
         "epochs": 0,
+        "longest_prompt_tokens": prompt_tokens,
+        "answers_cut_at_the_limit": cut,
         "config": cfg,
         "test_sample": score_part(sample, parses),
         "test_sample_validated": score_part(sample, checked),
@@ -114,6 +121,7 @@ def main() -> None:
     }
     print(json.dumps(row["test_sample"], indent=2))
     if args.limit:
+        print(f"longest prompt {prompt_tokens} tokens, {cut} answers cut")
         for u, r in zip(sample, raw, strict=True):
             print(u.text, "|", r)
         return

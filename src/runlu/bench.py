@@ -11,6 +11,8 @@ import ctypes
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -30,6 +32,24 @@ def percentile(values, q: float) -> float:
     """Nearest rank: always one of the measured values."""
     ordered = sorted(values)
     return ordered[max(0, math.ceil(q / 100 * len(ordered)) - 1)]
+
+
+def read_vm_stat(text: str) -> int:
+    """Pages read back from swap since the machine started."""
+    return int(re.search(r"Swapins:\s+(\d+)", text).group(1))
+
+
+def swapped_in_pages() -> int | None:
+    if sys.platform != "darwin":
+        return None
+    return read_vm_stat(subprocess.run(["vm_stat"], capture_output=True, text=True).stdout)
+
+
+def swap_used_mb() -> float | None:
+    if sys.platform != "darwin":
+        return None
+    text = subprocess.run(["sysctl", "-n", "vm.swapusage"], capture_output=True, text=True).stdout
+    return float(re.search(r"used = ([\d.]+)M", text).group(1))
 
 
 def peak_footprint_gib() -> float | None:
@@ -241,11 +261,14 @@ def main() -> None:
     test = data.load_splits()["test"]
     if args.limit:
         test = fixed_sample(test, args.limit)
-    load_before = os.getloadavg()[0]
+    load_before, swap_before = os.getloadavg()[0], swap_used_mb()
     started = time.perf_counter()
     engine = ENGINES[args.engine](args.folder, args.device)
     load_seconds = time.perf_counter() - started
+    swapins = swapped_in_pages()
     result = measure(engine, test, min(args.singles, len(test) - 20))
+    if swapins is not None:
+        swapins = swapped_in_pages() - swapins
     answers = result.pop("answers")
     source = json.loads((args.folder / "source.json").read_text())
     row = base_row(
@@ -262,6 +285,8 @@ def main() -> None:
         "load_seconds": load_seconds,
         "load_average_before": load_before,
         "load_average_after": os.getloadavg()[0],
+        "swap_used_mb_before": swap_before,
+        "swapped_in_pages_while_measuring": swapins,
         "peak_memory_gib": peak_footprint_gib(),
         "weights_mb": sum(w.stat().st_size for w in engine.weights) / 1e6,
         "weights_sha256": [data.sha256(w) for w in engine.weights],
