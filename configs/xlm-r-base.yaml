@@ -5,7 +5,7 @@ model: FacebookAI/xlm-roberta-base
 revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
 dropout: 0.1
 batch_size: 32
-lr: 3.0e-5
+lr: 3.0e-5  # best of 2e-5, 3e-5, 5e-5 on dev
 head_lr: 5.0e-4
 weight_decay: 0.01
 warmup_fraction: 0.1

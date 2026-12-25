@@ -1,0 +1,48 @@
+{
+  "run": "xlm-r-base-p10-s0-lr2e-05",
+  "name": "xlm-r-base",
+  "kind": "encoder",
+  "model": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "seed": 0,
+  "train_fraction": 0.1,
+  "train_size": 1151,
+  "commit": "aa54e9857d26",
+  "device": "mps",
+  "machine": "Apple M5, 16 GB",
+  "date": "2026-12-25",
+  "epochs": 30,
+  "config": {
+    "name": "xlm-r-base",
+    "kind": "encoder",
+    "model": "FacebookAI/xlm-roberta-base",
+    "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+    "dropout": 0.1,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "head_lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "epochs": {
+      "0.01": 60,
+      "0.1": 30,
+      "0.3": 15,
+      "1.0": 10
+    }
+  },
+  "steps": 1080,
+  "train_seconds": 248.66927049999958,
+  "peak_gpu_gib": 5.7595977783203125,
+  "weights_sha256": "ce84de0c28472c6ca4b8a483a52b2023fed5614f130d560f4cc326854f476151",
+  "dev": {
+    "utterances": 2033,
+    "intent_accuracy": 0.7914412198721101,
+    "slot_f1": 0.6324868231911835,
+    "exact_match": 0.5125430398425972,
+    "predicted_slots": 2166,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "wall_seconds": 259.3143159579995
+}
