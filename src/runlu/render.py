@@ -58,8 +58,18 @@ def lookup(results, path: str):
     raise KeyError(path)
 
 
-def render(template: str, results: dict) -> str:
-    return _PLACEHOLDER.sub(lambda m: FORMATS[m.group(2)](lookup(results, m.group(1))), template)
+def show(value, form: str, russian: bool = False) -> str:
+    """A number as the reader of the page writes it: 1,151 and 67.9, or 1 151 and 67,9."""
+    text = FORMATS[form](value)
+    if russian and form != "text":
+        text = text.replace(",", "\u00a0").replace(".", ",")
+    return text
+
+
+def render(template: str, results: dict, russian: bool = False) -> str:
+    return _PLACEHOLDER.sub(
+        lambda m: show(lookup(results, m.group(1)), m.group(2), russian), template
+    )
 
 
 def first_screen(text: str) -> str:
@@ -82,7 +92,7 @@ def main() -> None:
     for source, target in PAGES.items():
         if not (ROOT / source).exists():
             continue
-        page = render((ROOT / source).read_text(), results)
+        page = render((ROOT / source).read_text(), results, target.endswith(".ru.md"))
         if args.check:
             if not (ROOT / target).exists() or (ROOT / target).read_text() != page:
                 stale.append(target)

@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from runlu.render import FORMATS, RESULTS, ROOT
+from runlu.render import RESULTS, ROOT, show
 
 OUT = ROOT / "docs" / "img"
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
@@ -105,7 +105,7 @@ def learning_curve(results: dict, lang: str) -> None:
             label=label,
         )
     ticks = [sizes[s] for s in SHARES]
-    ax.set_xticks(ticks, [f"{t:,}" for t in ticks])
+    ax.set_xticks(ticks, [show(t, "int", lang == "ru") for t in ticks])
     ax.set_ylim(bottom=0)
     ax.legend(frameon=False, labelcolor=INK, fontsize=10, loc="lower right")
     fig.tight_layout()
@@ -135,7 +135,7 @@ def cost(results: dict, lang: str) -> None:
         )
     for i, (_, r) in enumerate(rows):
         ax.annotate(
-            FORMATS["ms"](r["p50_ms"]),
+            show(r["p50_ms"], "ms", lang == "ru"),
             (r["p50_ms"], i),
             xytext=(-8, 0),
             textcoords="offset points",
@@ -155,7 +155,7 @@ def cost(results: dict, lang: str) -> None:
     ax.grid(axis="x", color=GRID, linewidth=1)
     ax.set_xlim(min(r["p50_ms"] for _, r in rows) / 2, max(r["p95_ms"] for _, r in rows) * 1.5)
     ticks = [t for t in (0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500) if ax.get_xlim()[1] > t]
-    ax.set_xticks(ticks, [str(t) for t in ticks])
+    ax.set_xticks(ticks, [str(t).replace(".", "," if lang == "ru" else ".") for t in ticks])
     ax.legend(frameon=False, labelcolor=INK, fontsize=10, loc="upper right")
     fig.tight_layout()
     fig.savefig(OUT / f"cost.{lang}.png")
