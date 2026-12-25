@@ -7,6 +7,7 @@ whole words of the utterance; a value used more often than the utterance holds i
 
 from collections import Counter
 from dataclasses import astuple, dataclass
+from functools import lru_cache
 
 import numpy as np
 
@@ -104,6 +105,17 @@ def _metric(sums: np.ndarray, metric: str, n: int) -> np.ndarray:
     return sums[..., {"intent_accuracy": 0, "exact_match": 1}[metric]] / n
 
 
+@lru_cache(maxsize=4)
+def _resamples(n: int, samples: int) -> np.ndarray:
+    """How many times each of `n` utterances is in each resample. Same seed, so drawn once."""
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    parts = [
+        rng.multinomial(n, np.full(n, 1 / n), size=min(500, samples - start)).astype(np.uint16)
+        for start in range(0, samples, 500)
+    ]
+    return np.concatenate(parts)
+
+
 def _resampled(groups, metric: str, samples: int) -> tuple[np.ndarray, np.ndarray]:
     """Per group of seeds: the seed mean on the full set and on each resampled set.
 
@@ -115,11 +127,10 @@ def _resampled(groups, metric: str, samples: int) -> tuple[np.ndarray, np.ndarra
     if any(t.shape[1] != n for t in tables):
         raise ValueError("a paired comparison needs the same utterances on both sides")
     points = np.array([_metric(t.sum(axis=1), metric, n).mean() for t in tables])
-    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    drawn = _resamples(n, samples)
     chunks = []
     for start in range(0, samples, 500):
-        size = min(500, samples - start)
-        weights = rng.multinomial(n, np.full(n, 1 / n), size=size).astype(float)
+        weights = drawn[start : start + 500].astype(float)
         chunks.append([_metric(weights @ t, metric, n).mean(axis=0) for t in tables])
     return points, np.concatenate(chunks, axis=1)
 
