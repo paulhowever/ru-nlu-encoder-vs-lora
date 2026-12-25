@@ -33,7 +33,9 @@
   [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]. Такую разницу этот тест не различает.
   В самых быстрых движках ruBert-base впереди, потому что LoRA теряет точность на четырёхбитных весах:
   разность {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] п. п.
-- **LoRA выигрывает, когда разметки мало.** SMALLDATA
+- **LoRA выигрывает, когда разметки мало.** На {{data.subset_sizes.p1|int}} обучающих командах у неё {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% точных совпадений, у лучшего
+  энкодера, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. На {{data.subset_sizes.p10|int}} командах разность XLM-R и LoRA уже всего
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п.
 - **Выдуманные значения.** {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} из
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} значений слотов, которые написала LoRA, в команде
   нет. Их отсекает короткая проверка в коде. Энкодер выдумать значение не может.
@@ -65,7 +67,8 @@
 - **Разметки достаточно:** ruBert-base в ONNX int8. Точнее него здесь никто заметно не отвечает, он
   работает на процессоре и занимает {{cost.rubert-base-onnx-int8-cpu.weights_mb|int}} МБ на диске.
 - **Важнее всего скорость:** rubert-tiny2. Ответ за {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} мс, но точность ниже.
-- **Разметки очень мало:** SMALLTAKE
+- **Разметки очень мало:** LoRA, если задержка терпима. Но разметка даёт гораздо больше, чем выбор модели:
+  с {{data.subset_sizes.p1|int}} до {{data.subset_sizes.p10|int}} команд LoRA вырастает с {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% до {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}}%.
 - **Разметки нет совсем:** `qwen2.5:3b` с одним промптом дала
   {{zero_shot_sample.qwen2.5-3b-zeroshot.exact_match.mean|pct}}% точных совпадений на
   {{zero_shot_sample.size|int}} командах. Большую часть слотов она пропускает, а

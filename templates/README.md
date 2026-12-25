@@ -31,7 +31,9 @@ are in the [report](docs/report.md#cost-of-one-request).
   [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]: no difference this test set can show.
   In the fastest engines ruBert-base is ahead, because four-bit weights cost LoRA accuracy: the
   difference is {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}].
-- **Little data is where LoRA wins:** SMALLDATA
+- **Little data is where LoRA wins:** with {{data.subset_sizes.p1|int}} training commands it gets {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% exact match and the best
+  encoder, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. With {{data.subset_sizes.p10|int}} commands XLM-R minus LoRA is already only
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] points.
 - **Invented values:** LoRA wrote {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} slot values out of
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} that are not in the command. A few lines of code
   catch them. An encoder cannot invent any.
@@ -63,7 +65,8 @@ the [report](docs/report.md#cost-of-one-request).
 - **Enough labelled commands:** ruBert-base in ONNX int8. It is as accurate as anything here, runs on
   a CPU and takes {{cost.rubert-base-onnx-int8-cpu.weights_mb|int}} MB on disk.
 - **Speed above all:** rubert-tiny2. It answers in {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} ms and pays for it in accuracy.
-- **Very few labels:** SMALLTAKE
+- **Very few labels:** LoRA, if the delay is acceptable. But more labels help far more than the
+  choice of model: from {{data.subset_sizes.p1|int}} to {{data.subset_sizes.p10|int}} commands LoRA goes from {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% to {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}}%.
 - **No labels at all:** `qwen2.5:3b` with one prompt got
   {{zero_shot_sample.qwen2.5-3b-zeroshot.exact_match.mean|pct}}% exact match on
   {{zero_shot_sample.size|int}} commands. It leaves out most slots and rewrites
