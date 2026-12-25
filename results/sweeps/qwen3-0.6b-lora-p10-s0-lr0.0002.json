@@ -1,0 +1,70 @@
+{
+  "run": "qwen3-0.6b-lora-p10-s0-lr0.0002",
+  "name": "qwen3-0.6b-lora",
+  "kind": "lora",
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "seed": 0,
+  "train_fraction": 0.1,
+  "train_size": 1151,
+  "commit": "6b83c07b517b",
+  "device": "mps",
+  "machine": "Apple M5, 16 GB",
+  "date": "2026-12-25",
+  "epochs": 8,
+  "config": {
+    "name": "qwen3-0.6b-lora",
+    "kind": "lora",
+    "model": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "dtype": "bfloat16",
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "batch_size": 16,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.05,
+    "epochs": {
+      "0.01": 20,
+      "0.1": 8,
+      "0.3": 5,
+      "1.0": 3
+    }
+  },
+  "steps": 576,
+  "train_seconds": 312.39585962499996,
+  "peak_gpu_gib": 8.128616333007812,
+  "weights_sha256": "0dd432fbc2e7857b9d89afe90eb45e8d9ab6e6dc5e2e9bdab661159a0882574b",
+  "dev_seconds": 51.482483999999886,
+  "dev": {
+    "utterances": 2033,
+    "intent_accuracy": 0.7973438268568618,
+    "slot_f1": 0.6362975527017204,
+    "exact_match": 0.5282833251352681,
+    "predicted_slots": 2119,
+    "invented_slots": 7,
+    "invented_share": 0.0033034450212364322,
+    "not_a_substring": 5
+  },
+  "dev_validated": {
+    "utterances": 2033,
+    "intent_accuracy": 0.7973438268568618,
+    "slot_f1": 0.6441010546970812,
+    "exact_match": 0.5327102803738317,
+    "predicted_slots": 2069,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "wall_seconds": 373.01985441700003
+}
