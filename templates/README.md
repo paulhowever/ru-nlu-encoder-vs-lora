@@ -1,0 +1,105 @@
+# Fine-tuned encoder or a small LLM with LoRA for Russian commands?
+
+*[Русская версия](README.ru.md)*
+
+A voice assistant turns «разбуди меня в пять утра» into an intent (`alarm_set`) and slots
+(`time: пять утра`). A fine-tuned encoder tags the words; a small language model with a LoRA adapter
+writes the answer as text. This project measures when the second one is worth it: accuracy, labelled
+data, latency, memory and invented values, on the Russian part of the open MASSIVE dataset.
+
+**Answer: from about {{data.subset_sizes.p10|int}} labelled commands up, the LLM is not worth it.** Trained on all
+{{data.subset_sizes.p100|int}} commands, both kinds of model understand about two thirds of the test
+commands completely, and the encoder answers in {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms on
+a CPU where the LLM needs {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms on a GPU.
+
+| Full training set | Intent accuracy, % | Slot F1, % | Exact match, % | One request, median | Peak memory |
+|---|---|---|---|---|---|
+| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} ms, CPU | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
+| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms, CPU | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
+| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} ms, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
+| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} GiB |
+
+Quality is the mean of {{quality.xlm-r-base.p100.seeds|int}} training seeds for each encoder and
+{{quality.qwen3-0.6b-lora.p100.seeds|int}} for LoRA. Speed and memory are for the fastest engine of
+each model (ONNX int8 for encoders, MLX 4-bit for LoRA) on one laptop, {{cost.rubert-base-cpu.machine|text}}; in those engines the
+exact match is measured again, see the [report](docs/report.md#cost-of-one-request).
+
+- **Accuracy:** ruBert-base minus LoRA in exact match is
+  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} points
+  [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}], XLM-R minus LoRA
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}}
+  [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]: no difference this test set can show.
+- **Little data is where LoRA wins:** SMALLDATA
+- **Invented values:** LoRA wrote {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} slot values out of
+  {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} that are not in the command. A few lines of code
+  catch them. An encoder cannot invent any.
+- **Not done:** a larger LLM (Qwen3-1.7B) and a CUDA server with vLLM, for which a
+  [script](kaggle/qwen3_1p7b_lora_vllm.py) is ready but was not run; real speech and recognition errors.
+
+Training was planned after a timed trial: LoRA fitted into the time limit, so plan A was used, the full
+one with {{quality.qwen3-0.6b-lora.p100.seeds|int}} LoRA seeds. This is a personal project of
+December 2026 on open data.
+
+<!-- first screen ends -->
+
+## How much labelled data
+
+![Exact match against the number of training commands](docs/img/learning-curve.en.png)
+
+Bars are bootstrap intervals over test commands. The training sets are nested and the same for every
+model.
+
+## Speed
+
+![Time of one request, median and 95th percentile](docs/img/cost.en.png)
+
+The timer covers everything from the text to the checked answer. Load and swap during each test are in
+the [report](docs/report.md#cost-of-one-request).
+
+## Which one to take
+
+- **Enough labelled commands:** ruBert-base in ONNX int8. It is as accurate as anything here, runs on
+  a CPU and takes {{cost.rubert-base-onnx-int8-cpu.weights_mb|int}} MB on disk.
+- **Speed above all:** rubert-tiny2. It answers in {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} ms and pays for it in accuracy.
+- **Very few labels:** SMALLTAKE
+- **No labels at all:** `qwen2.5:3b` with one prompt got
+  {{zero_shot_sample.qwen2.5-3b-zeroshot.exact_match.mean|pct}}% exact match on
+  {{zero_shot_sample.size|int}} commands. It often rewrites values (`08:00` for «восемь утра»), which
+  this scorer counts as errors.
+
+## Run it
+
+Needs [uv](https://docs.astral.sh/uv/). The demo works on a CPU.
+
+```bash
+make setup   # Python 3.12 and the locked dependencies
+make data    # MASSIVE from its official address, with a check of SHA-256 and sizes
+make demo    # trains rubert-tiny2 on 10% of the data and prints the three scores
+make test
+```
+
+The full runs need a GPU or an Apple computer:
+
+```bash
+scripts/train.sh rubert-base 1.0 0 1 2       # <config> <share of train> <seeds>
+scripts/train.sh qwen3-0.6b-lora 1.0 0 1 2
+scripts/bench.sh                             # speed and memory; keep the machine idle
+make results                                 # results.json, figures, pages
+```
+
+## What is where
+
+| Path | Content |
+|---|---|
+| [docs/report.md](docs/report.md) | method, all tables with intervals, errors read by hand, limits |
+| [results/results.json](results/results.json) | every number on these pages; a test compares the pages with it |
+| `results/predictions/` | the answers of every run, so the scores can be computed again |
+| `src/runlu/scoring.py` | the one scorer used for every model |
+| [MODEL_CARD.md](MODEL_CARD.md) | the LoRA adapter; its weights are not published |
+
+## Data and licences
+
+[MASSIVE](https://github.com/alexa/massive) 1.1 by Amazon (FitzGerald et al.,
+[arXiv](https://arxiv.org/abs/2204.08582)), licence
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The ru-RU part is used unchanged and is
+downloaded by the code, not stored here. The code is under the [MIT licence](LICENSE).

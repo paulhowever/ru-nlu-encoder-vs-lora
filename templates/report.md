@@ -227,3 +227,20 @@ answers.
 
 What an invented slot looks like after full training: «песо» became «песло», and «руслайн» became
 «руслайн я в яости». The validator drops both.
+
+## What was not done
+
+- **A larger LLM and a CUDA server.** `kaggle/qwen3_1p7b_lora_vllm.py` trains Qwen3-1.7B with LoRA and
+  measures vLLM on a CUDA card. It was written and never run, so nothing here says how a larger model
+  or a server under load behaves.
+- **Tuning is light.** For each model one setting was searched at a time, with one seed, on the
+  development set: the learning rate on {{data.subset_sizes.p10|int}} commands and the length of training on
+  {{data.subset_sizes.p1|int}}. LoRA rank, batch size and the length of training on larger sets were set once.
+- **Speed is from one laptop** with other programs open. The order of the models is clear from it;
+  the exact milliseconds will differ elsewhere. All speed rows are seed 0.
+- **No real speech.** MASSIVE commands are typed translations. Recognition errors, noise and slang were
+  not tested, nor was a command outside the {{data.intents|int}} intents.
+- **One prompt for the model without training,** no examples in it, and {{zero_shot_sample.size|int}} commands instead of the
+  whole test set.
+- **No constrained decoding.** A grammar that lets the LLM copy only words of the command would remove
+  invented values during generation; here they are removed after it.
