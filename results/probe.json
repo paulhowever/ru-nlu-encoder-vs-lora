@@ -30,5 +30,15 @@
     "device": "mps",
     "machine": "macOS-27.0.1-arm64-arm-64bit",
     "date": "2026-12-25"
+  },
+  {
+    "model": "Qwen/Qwen3-0.6B",
+    "batch_size": 32,
+    "steps": 50,
+    "finished": false,
+    "stopped_after_minutes": 80,
+    "note": "Written by hand: run right after the first row, before the cache was bounded; stopped, no timing came out.",
+    "device": "mps",
+    "date": "2026-12-25"
   }
 ]
