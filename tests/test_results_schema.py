@@ -42,6 +42,14 @@ def test_no_weights_and_no_dataset_in_git():
     assert "ru-RU.jsonl" not in files
 
 
+def test_no_home_folder_of_anyone_in_git():
+    pattern = "/" + "Users/|/" + "home/[a-z]"
+    found = subprocess.run(
+        ["git", "grep", "-nIE", pattern], cwd=ROOT, capture_output=True, text=True
+    )
+    assert found.stdout == ""
+
+
 @pytest.mark.skipif(not data.archive_path().exists(), reason="run `make data` first")
 def test_scores_follow_from_the_saved_answers():
     test = data.load_splits()["test"]

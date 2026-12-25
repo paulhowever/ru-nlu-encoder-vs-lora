@@ -12,3 +12,4 @@ __pycache__/
 *.onnx.data
 *.tar.gz
 .DS_Store
+results/logs/export-*.log

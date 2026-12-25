@@ -67,6 +67,8 @@ def peak_footprint_gib() -> float | None:
 
 
 class EncoderTorch:
+    batch = BATCH
+
     def __init__(self, folder: Path, device: str):
         from runlu import encoder
 
@@ -109,6 +111,8 @@ class EncoderOnnx(EncoderTorch):
 
 class LoraTorch:
     """The merged model in bfloat16 through `transformers`."""
+
+    batch = BATCH
 
     def __init__(self, folder: Path, device: str):
         import torch
@@ -188,6 +192,8 @@ class LoraVllm(LoraTorch):
     vLLM reserves a cache pool of the size it is allowed, so its memory is a setting, not a need.
     """
 
+    batch = None  # it gets every command at once
+
     def __init__(self, folder: Path, device: str):
         # The engine stays in this process, otherwise its memory would not be counted.
         os.environ.setdefault("VLLM_ENABLE_V1_MULTIPROCESSING", "0")
@@ -245,7 +251,7 @@ def measure(engine, test, singles: int = 300, warmup: int = 20) -> dict:
         "single_requests": len(sample),
         "p50_ms": percentile(milliseconds, 50),
         "p95_ms": percentile(milliseconds, 95),
-        "batch_size": BATCH,
+        "batch_size": engine.batch,
         "requests_per_second": len(test) / seconds,
         "test": score_part(test, answers),
         "answers": answers,

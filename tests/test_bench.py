@@ -15,6 +15,8 @@ def test_percentile_is_a_measured_value():
 class Echo:
     """An engine that always answers right."""
 
+    batch = 32
+
     def __init__(self, gold):
         self.gold = gold
         self.singles = 0

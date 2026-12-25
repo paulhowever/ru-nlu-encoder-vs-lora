@@ -13,24 +13,26 @@
 {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс на процессоре, а LLM за
 {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс на GPU.
 
-| Все обучающие данные | Точность намерения, % | F1 по слотам, % | Точное совпадение, % | Один запрос, медиана | Пик памяти |
-|---|---|---|---|---|---|
-| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} мс, CPU | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
-| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс, CPU | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
-| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} мс, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
-| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} ГиБ |
+| Все обучающие данные | Точность намерения, % | F1 по слотам, % | Точное совпадение, % | Самый быстрый движок | Один запрос, медиана | Точное совпадение в нём, % | Пик памяти |
+|---|---|---|---|---|---|---|---|
+| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.xlm-r-base-onnx-int8-cpu.exact_match|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
+| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.rubert-base-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
+| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.rubert-tiny2-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
+| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} | MLX 4-bit, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс | {{cost.qwen3-0.6b-lora-mlx-4bit.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} ГиБ |
 
 Качество: среднее по запускам обучения с разными seed, {{quality.xlm-r-base.p100.seeds|int}} на каждый
-энкодер и {{quality.qwen3-0.6b-lora.p100.seeds|int}} на LoRA. Скорость и память: самый быстрый движок
-каждой модели (ONNX int8 для энкодеров, MLX 4-bit для LoRA) на одном ноутбуке,
-{{cost.rubert-base-cpu.machine|text}}. Точное совпадение в этих движках измерено отдельно, оно есть в
+энкодер и {{quality.qwen3-0.6b-lora.p100.seeds|int}} на LoRA. Последние четыре столбца: один seed и один
+ноутбук, {{cost.rubert-base-cpu.machine|text}}. Точное совпадение там измерено заново, потому что самые
+быстрые движки работают со сжатыми весами. Все движки есть в
 [отчёте](docs/report.md#cost-of-one-request) (на английском).
 
 - **Точность.** Разность точного совпадения ruBert-base и LoRA:
   {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} п. п.
   [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}], XLM-R и LoRA:
   {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} п. п.
-  [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]. Такой разницы этот тест не различает.
+  [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]. Такую разницу этот тест не различает.
+  В самых быстрых движках LoRA отстаёт, потому что теряет точность на четырёхбитных весах: ruBert-base
+  минус LoRA {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] п. п.
 - **LoRA выигрывает, когда разметки мало.** SMALLDATA
 - **Выдуманные значения.** {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} из
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} значений слотов, которые написала LoRA, в команде
@@ -66,8 +68,8 @@
 - **Разметки очень мало:** SMALLTAKE
 - **Разметки нет совсем:** `qwen2.5:3b` с одним промптом дала
   {{zero_shot_sample.qwen2.5-3b-zeroshot.exact_match.mean|pct}}% точных совпадений на
-  {{zero_shot_sample.size|int}} командах. Она часто переписывает значения (`08:00` вместо «восемь утра»), а
-  здесь это считается ошибкой.
+  {{zero_shot_sample.size|int}} командах. Большую часть слотов она пропускает, а
+  многие из остальных переписывает (`08:00` вместо «восемь утра»), и здесь это ошибка.
 
 ## Как запустить
 
@@ -80,14 +82,23 @@ make demo    # обучает rubert-tiny2 на 10% данных и печата
 make test
 ```
 
-Для полных запусков нужна видеокарта или компьютер Apple:
+Для полных запусков нужна видеокарта или компьютер Apple. Запуск, у которого уже есть строка в
+`results/`, пропускается, а строки есть у всех. Удалите те, что хотите повторить:
 
 ```bash
-scripts/train.sh rubert-base 1.0 0 1 2       # <конфиг> <доля данных> <seed>...
-scripts/train.sh qwen3-0.6b-lora 1.0 0 1 2
+uv sync --all-extras
+rm results/bench/*-{mps,cpu,4bit}.json
+for m in rubert-tiny2 rubert-base xlm-r-base qwen3-0.6b-lora; do
+  rm results/runs/$m-p100-s0.json
+  scripts/train.sh $m 1.0 0                  # <конфиг> <доля данных> <seed>...
+done
+scripts/export.sh                            # ONNX int8, LoRA с влитым адаптером, MLX 4-bit
 scripts/bench.sh                             # скорость и память; машина должна быть свободна
 make results                                 # results.json, графики, страницы
 ```
+
+Строка vLLM остаётся прежней: чтобы повторить и её, установите формулу Homebrew `vllm-metal` и удалите
+`results/bench/qwen3-0.6b-lora-vllm.json`. Скрипт замера скорости написан для Mac.
 
 ## Что где лежит
 

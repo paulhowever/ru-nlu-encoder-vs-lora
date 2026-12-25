@@ -1,7 +1,7 @@
 # Report: encoders against Qwen3-0.6B with LoRA on Russian commands
 
 This page holds the details behind the README: what was run, how it was scored, what the gate
-measured, the full tables, and fifty errors read by hand. Every result is filled in from
+measured, the full tables, and fifty errors read one by one. Every result is filled in from
 `results/results.json` by `make results`.
 
 ## The question
@@ -144,7 +144,8 @@ than the choice of test commands explains.
 
 One engine at a time, alone on the machine ({{cost.rubert-base-cpu.machine|text}}). A request is text in, checked answer out, with
 tokenizing and the validator inside the timer. The first two columns come from {{cost.rubert-base-cpu.single_requests|int}} single requests sent one
-after another; requests per second from the whole test set in batches of {{cost.rubert-base-cpu.batch_size|int}}.
+after another; requests per second from the whole test set in batches of {{cost.rubert-base-cpu.batch_size|int}}, except for vLLM, which gets
+all commands at once and makes its own batches.
 
 | Model | Engine | Median, ms | 95th percentile, ms | Requests per second | Peak memory, GiB | Weights, MB | Exact match, % | Load average | Pages read from swap |
 |---|---|---|---|---|---|---|---|---|---|
@@ -168,8 +169,18 @@ after another; requests per second from the whole test set in batches of {{cost.
 - Peak memory is the footprint of the process and includes the caches of the engine. MLX runs with a
   1 GiB cache limit; without one its cache pushed the peak several times higher. vLLM reserves a pool of the size it is
   given, so its number is a setting rather than a need.
-- vLLM starts to pay off when many requests come at once. A Mac shows little of that; a CUDA
-  server was not measured.
+- vLLM pays off when many requests come at once: {{cost.qwen3-0.6b-lora-vllm.requests_per_second|int}} per second against {{cost.qwen3-0.6b-lora-mlx-4bit.requests_per_second|int}} for MLX and
+  {{cost.qwen3-0.6b-lora-mps.requests_per_second|int}} for PyTorch. ruBert-base on the CPU still serves {{cost.rubert-base-onnx-int8-cpu.requests_per_second|int}}. A CUDA server was not measured.
+
+The fastest engines use smaller weights, and that is not free for LoRA. Differences in exact match
+between the answers given during these tests, percentage points, paired bootstrap, seed 0:
+
+| Comparison | Exact match |
+|---|---|
+| ruBert-base ONNX int8 minus LoRA MLX 4-bit | {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] |
+| XLM-R base ONNX int8 minus LoRA MLX 4-bit | {{engine_comparisons.xlm-r-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.xlm-r-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.xlm-r-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] |
+| rubert-tiny2 ONNX int8 minus LoRA MLX 4-bit | {{engine_comparisons.rubert-tiny2-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-tiny2-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-tiny2-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] |
+| LoRA PyTorch minus LoRA MLX 4-bit | {{engine_comparisons.qwen3-0.6b-lora-mps_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.qwen3-0.6b-lora-mps_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.qwen3-0.6b-lora-mps_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] |
 
 ![Time of one request, median and 95th percentile](img/cost.en.png)
 
@@ -187,10 +198,11 @@ models on the same commands.
 | ruBert-base | {{zero_shot_sample.rubert-base.intent_accuracy.mean|pct}} | {{zero_shot_sample.rubert-base.slot_f1.mean|pct}} | {{zero_shot_sample.rubert-base.exact_match.mean|pct}} | {{zero_shot_sample.rubert-base.invented_slots|int}} of {{zero_shot_sample.rubert-base.predicted_slots|int}} |
 | XLM-R base | {{zero_shot_sample.xlm-r-base.intent_accuracy.mean|pct}} | {{zero_shot_sample.xlm-r-base.slot_f1.mean|pct}} | {{zero_shot_sample.xlm-r-base.exact_match.mean|pct}} | {{zero_shot_sample.xlm-r-base.invented_slots|int}} of {{zero_shot_sample.xlm-r-base.predicted_slots|int}} |
 
-Most of its «invented» values are not nonsense. It writes «08:00» for «восемь утра» and «томск» for
-«томске». The task asks for the words of the command, so these count as errors, but the score says as
-much about the format as about understanding. One prompt was tried, without examples; a better one
-may do better.
+Its slot score is low mainly because it leaves slots out: it filled
+{{zero_shot_sample.qwen2.5-3b-zeroshot.predicted_slots|int}} where the reference has {{zero_shot_sample.gold_slots|int}}. Of those it did fill, about half are not words of the command,
+often a rewritten form: «08:00» for «восемь утра», «томск» for «томске». The task asks for the words
+of the command, so these count as errors. One prompt was tried, without examples; a better one may do
+better.
 
 ## Against the MASSIVE paper
 
@@ -202,10 +214,12 @@ The authors of the dataset report XLM-R base on ru-RU (arXiv 2204.08582, Tables 
 | Here, mean of the seeds | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
 
 The two setups differ: the paper trained one model on all 51 locales and searched over many more
-settings, here one model saw Russian only. The row is a check that the code is sound, not a claim to
+settings, here one model saw Russian only. The paper used version 1.0 of the dataset, this project 1.1.
+Slots here are compared by type and value without their position, and the paper may count them another
+way, so its slot F1 is the least comparable column. The row is a check that the code is sound, not a claim to
 beat the paper.
 
-## Fifty errors read by hand
+## Fifty errors read one by one
 
 On {{errors.commands_with_an_error|int}} of the {{data.test|int}} test commands at least one of two models is wrong: ruBert-base and LoRA after the
 validator, both seed 0 and full training data. A random {{errors.sample|int}} of them were read. Both models are wrong on
@@ -220,7 +234,7 @@ validator, both seed 0 and full training data. A random {{errors.sample|int}} of
 | Too short or too odd to read one way | {{errors.classes.vague_command|int}} | «включи», «тема» |
 | A slot absent, or one that should not be there | {{errors.classes.slot_missed_or_extra|int}} | «какие координаты экватора»: LoRA left out «экватора» |
 
-One person read them and gave each command one class, so the counts are a judgement. The largest
+Each command was read once and given one class, so the counts are a judgement. The largest
 class is the labels themselves: part of the gap to a full score cannot be closed by a better model.
 The classes are in `results/errors.json`; `python -m runlu.errors` prints the commands with all three
 answers.

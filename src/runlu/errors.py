@@ -69,14 +69,15 @@ def counts(labels: dict) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--encoder", default="xlm-r-base-p100-s0")
-    parser.add_argument("--lora", default="qwen3-0.6b-lora-p100-s0")
+    parser.add_argument("--encoder", help="a run; the default is the one the classes are about")
+    parser.add_argument("--lora")
     parser.add_argument("--counts", action="store_true")
     args = parser.parse_args()
+    labels = json.loads(LABELS.read_text())
     if args.counts:
-        print(json.dumps(counts(json.loads(LABELS.read_text())), indent=2, ensure_ascii=False))
+        print(json.dumps(counts(labels), indent=2, ensure_ascii=False))
         return
-    rows, total = sample(args.encoder, args.lora)
+    rows, total = sample(args.encoder or labels["encoder"], args.lora or labels["lora"])
     print(f"{total} commands with an error in at least one model; {len(rows)} sampled")
     for r in rows:
         print(json.dumps(r, ensure_ascii=False))

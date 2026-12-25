@@ -26,7 +26,7 @@
   "single_requests": 300,
   "p50_ms": 127.4461249995511,
   "p95_ms": 285.8205000011367,
-  "batch_size": 32,
+  "batch_size": null,
   "requests_per_second": 149.4304981479183,
   "test": {
     "utterances": 2974,

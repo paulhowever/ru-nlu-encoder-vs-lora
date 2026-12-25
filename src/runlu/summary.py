@@ -35,6 +35,12 @@ from runlu.zeroshot import fixed_sample
 BENCH = ROOT / "results" / "bench"
 RESULTS = ROOT / "results" / "results.json"
 LORA = "qwen3-0.6b-lora"
+TIMED = {  # the fastest engine of each model
+    "rubert-tiny2": "rubert-tiny2-onnx-int8-cpu",
+    "rubert-base": "rubert-base-onnx-int8-cpu",
+    "xlm-r-base": "xlm-r-base-onnx-int8-cpu",
+    LORA: f"{LORA}-mlx-4bit",
+}
 ENCODERS = ("xlm-r-base", "rubert-base", "rubert-tiny2")
 
 
@@ -159,6 +165,8 @@ def build() -> dict:
         | {m: r["test"][m] for m in METRICS}
         for k, r in bench.items()
     }
+    if set(TIMED.values()) | {f"{LORA}-mps"} <= set(bench):
+        results["engine_comparisons"] = _engine_comparisons(test)
     results["rows"] = rows + list(bench.values())
     results["sweeps"] = [
         {
@@ -193,6 +201,19 @@ def _comparisons(test, answers) -> dict:
     return out
 
 
+def _engine_comparisons(test) -> dict:
+    """The answers given while the engines were timed, seed 0: smaller weights cost accuracy."""
+    timed = [(TIMED[e], TIMED[LORA]) for e in ENCODERS]
+    out = {}
+    for a, b in [*timed, (f"{LORA}-mps", TIMED[LORA])]:
+        left, right = (
+            _counts(test, [saved[u.id] for u in test])
+            for saved in (read_predictions(PREDICTIONS / f"bench-{n}.jsonl.gz") for n in (a, b))
+        )
+        out[f"{a}_minus_{b}"] = {m: paired_bootstrap([left], [right], m) for m in METRICS}
+    return out
+
+
 def _sample_block(test, answers, row, types) -> dict:
     """Every full-data model on the same utterances the zero-shot model saw."""
     sample = fixed_sample(test, row["config"]["sample"])
@@ -202,6 +223,7 @@ def _sample_block(test, answers, row, types) -> dict:
     checked = [drop_ungrounded(u.text, p, types) for u, p in zip(sample, raw, strict=True)]
     block = {
         "size": len(sample),
+        "gold_slots": sum(len(u.slots) for u in sample),
         row["name"]: _quality(sample, [raw]),
         f"{row['name']}-validated": _quality(sample, [checked]),
     }
