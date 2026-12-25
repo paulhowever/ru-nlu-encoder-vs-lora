@@ -26,6 +26,7 @@ from runlu.zeroshot import fixed_sample
 BENCH = ROOT / "results" / "bench"
 BATCH = 32
 MAX_NEW_TOKENS = 128
+MLX_CACHE_GIB = 1
 
 
 def percentile(values, q: float) -> float:
@@ -141,10 +142,13 @@ class LoraMlx(LoraTorch):
     """The merged model converted for `mlx-lm`."""
 
     def __init__(self, folder: Path, device: str):
+        import mlx.core as mx
         import mlx_lm
 
         from runlu import lora
 
+        # Without a limit MLX keeps every freed block, and the peak shows its cache, not its need.
+        mx.set_cache_limit(MLX_CACHE_GIB * 2**30)
         self.lib, self.mlx = lora, mlx_lm
         self.model, self.tokenizer = mlx_lm.load(str(folder))
         self.tokenizer.add_eos_token(lora.END)
