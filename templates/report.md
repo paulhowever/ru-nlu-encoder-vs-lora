@@ -39,8 +39,14 @@ The learning rate of each trained model was picked on the development set, with 
 data and one seed, by one rule for the encoders and the language model: three values first, then
 further values beyond the edge for as long as the best one sits there. Every value tried is in
 `results/results.json` under `sweeps`.
-There is no early stopping, and the last weights are the result. The test set was not used for any
-choice.
+There is no early stopping, and the last weights are the result.
+
+The length of training on the smallest set was first set by hand. The first results showed XLM-R
+marking far too few slots there, a sign that it had stopped too early, which would have flattered the
+language model. So the length was then searched for every model on the development set by the same
+edge rule: doubled or halved for as long as the best one sits at an edge. The smallest set was trained
+again with the lengths found. The choice was made on the development set only, but the first test
+scores had been seen by then.
 
 `ai-forever/ruBert-base` is a cased model that ships without tokenizer settings. With the default
 ones its input is lowercased and «й» and «ё» lose their marks, which changes almost half of the
