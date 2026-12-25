@@ -28,6 +28,8 @@ def main() -> None:
     parser.add_argument("name")
     name = parser.parse_args().name
     rows = [json.loads(p.read_text()) for p in SWEEPS.glob("*.json")]
+    if not any(r["name"] == name for r in rows):
+        raise SystemExit(f"no tuning runs of {name} yet")
     rate = next_rate(
         {r["config"]["lr"]: r["dev"]["exact_match"] for r in rows if r["name"] == name}
     )
