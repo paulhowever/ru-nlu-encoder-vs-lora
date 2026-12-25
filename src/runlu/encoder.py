@@ -156,7 +156,11 @@ def train(
     size = cfg["batch_size"]
     total = math.ceil(len(ids) / size) * epochs
     warmup = max(1, round(total * cfg["warmup_fraction"]))
-    optimizer = torch.optim.AdamW(_parameter_groups(model, cfg), weight_decay=cfg["weight_decay"])
+    # The fused version does the same arithmetic; on MPS it is faster and needs less memory.
+    fused = torch.device(device).type in ("mps", "cuda")
+    optimizer = torch.optim.AdamW(
+        _parameter_groups(model, cfg), weight_decay=cfg["weight_decay"], fused=fused
+    )
     scheduler = torch.optim.lr_scheduler.LambdaLR(
         optimizer,
         lambda s: (s + 1) / warmup if s < warmup else (total - s) / max(1, total - warmup),
