@@ -7,27 +7,27 @@
   "seed": 0,
   "train_fraction": 1.0,
   "train_size": 11514,
-  "commit": "4edcc6200b30",
+  "commit": "8fc03c3e669d",
   "device": "mps",
   "machine": "Apple M5, 16 GB",
   "date": "2026-12-25",
   "bench": "qwen3-0.6b-lora-mlx-4bit",
   "engine": "lora-mlx",
-  "load_seconds": 2.1950008749990957,
-  "load_average_before": 2.58447265625,
-  "load_average_after": 2.716796875,
-  "swap_used_mb_before": 2474.88,
-  "swapped_in_pages_while_measuring": 1142,
-  "peak_memory_gib": 11.762467972934246,
+  "load_seconds": 2.67100466699776,
+  "load_average_before": 2.06982421875,
+  "load_average_after": 2.5791015625,
+  "swap_used_mb_before": 2247.69,
+  "swapped_in_pages_while_measuring": 2920,
+  "peak_memory_gib": 3.668931595981121,
   "weights_mb": 335.451112,
   "weights_sha256": [
     "4ab48a7c9f7fbcf1cfe4d35c8c7a90e61387a1d7ff293c5c0d6234a75627194d"
   ],
   "single_requests": 300,
-  "p50_ms": 48.61108299883199,
-  "p95_ms": 106.4488749980228,
+  "p50_ms": 49.37883300226531,
+  "p95_ms": 105.54549999869778,
   "batch_size": 32,
-  "requests_per_second": 45.241290234057324,
+  "requests_per_second": 46.10784504592119,
   "test": {
     "utterances": 2974,
     "intent_accuracy": 0.8651647612642905,
@@ -38,5 +38,5 @@
     "invented_share": 0.0,
     "not_a_substring": 0
   },
-  "wall_seconds": 85.33642545800103
+  "wall_seconds": 84.17505358400012
 }
