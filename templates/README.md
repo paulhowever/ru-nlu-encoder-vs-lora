@@ -8,7 +8,7 @@ writes the answer as text. This project measures when the second one is worth it
 data, latency, memory and invented values, on the Russian part of the open MASSIVE dataset.
 
 **Answer: only when labelled commands are very few.** With {{data.subset_sizes.p1|int}} of them LoRA is clearly
-ahead. With {{data.subset_sizes.p10|int}} its lead is about a point, and with all {{data.subset_sizes.p100|int}} it is gone. Meanwhile the
+ahead. With {{data.subset_sizes.p10|int}} its lead over the best encoder is about a point, and with all {{data.subset_sizes.p100|int}} it is gone. Meanwhile the
 encoder answers in {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms on a CPU, and the LLM needs {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms on a GPU.
 
 | Full training set | Intent accuracy, % | Slot F1, % | Exact match, % | Fastest engine | One request, median | Exact match there, % | Peak memory |

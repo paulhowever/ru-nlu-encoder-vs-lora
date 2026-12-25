@@ -8,7 +8,7 @@ writes the answer as text. This project measures when the second one is worth it
 data, latency, memory and invented values, on the Russian part of the open MASSIVE dataset.
 
 **Answer: only when labelled commands are very few.** With 115 of them LoRA is clearly
-ahead. With 1,151 its lead is about a point, and with all 11,514 it is gone. Meanwhile the
+ahead. With 1,151 its lead over the best encoder is about a point, and with all 11,514 it is gone. Meanwhile the
 encoder answers in 2.3 ms on a CPU, and the LLM needs 49 ms on a GPU.
 
 | Full training set | Intent accuracy, % | Slot F1, % | Exact match, % | Fastest engine | One request, median | Exact match there, % | Peak memory |
@@ -33,7 +33,7 @@ commands.
   difference is +1.9 [+0.5, +3.3].
 - **Little data is where LoRA wins:** with 115 training commands it gets
   30.0% exact match and the best encoder, XLM-R, 25.4%. With 1,151, ruBert-base
-  minus LoRA is −1.1 [−2.5, +0.3] points and XLM-R minus LoRA −1.5 [−2.8, −0.1].
+  minus LoRA is −1.0 [−2.3, +0.2] points and XLM-R minus LoRA −1.8 [−3.0, −0.7].
 - **Invented values:** LoRA wrote 8 slot values out of
   8,495 that are not in the command. A few lines of code
   catch them. With 115 training commands it was 3.8% of its values. An encoder cannot invent any.

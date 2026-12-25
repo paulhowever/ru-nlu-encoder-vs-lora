@@ -142,9 +142,9 @@ than the choice of test commands explains.
 
 | Exact match, % | 115 commands | 1,151 commands | 3,454 commands | 11,514 commands |
 |---|---|---|---|---|
-| rubert-tiny2 | 21.7 | 45.8 | 54.5 | 61.8 |
-| ruBert-base | 23.0 | 54.1 | 62.1 | 67.1 |
-| XLM-R base | 25.4 | 53.7 | 61.3 | 67.9 |
+| rubert-tiny2 | 21.7 | 45.7 | 54.5 | 61.8 |
+| ruBert-base | 23.0 | 54.1 | 62.3 | 67.1 |
+| XLM-R base | 25.4 | 53.3 | 61.3 | 67.9 |
 | Qwen3-0.6B + LoRA, as generated | 28.7 | 54.8 | 62.4 | 67.1 |
 | Qwen3-0.6B + LoRA, validated | 30.0 | 55.2 | 62.5 | 67.1 |
 
@@ -152,9 +152,9 @@ Exact match of an encoder minus LoRA after the validator, percentage points, pai
 
 | Encoder | 115 commands | 1,151 commands | 3,454 commands | 11,514 commands |
 |---|---|---|---|---|
-| rubert-tiny2 | −8.3 [−9.7, −7.0] | −9.4 [−10.9, −7.8] | −8.0 [−9.4, −6.6] | −5.3 [−6.5, −4.1] |
-| ruBert-base | −7.0 [−8.4, −5.7] | −1.1 [−2.5, +0.3] | −0.5 [−1.7, +0.7] | 0.0 [−1.0, +1.0] |
-| XLM-R base | −4.7 [−5.9, −3.4] | −1.5 [−2.8, −0.1] | −1.2 [−2.6, +0.1] | +0.7 [−0.3, +1.7] |
+| rubert-tiny2 | −8.3 [−9.7, −7.0] | −9.4 [−10.8, −8.0] | −8.0 [−9.4, −6.6] | −5.3 [−6.5, −4.1] |
+| ruBert-base | −7.0 [−8.4, −5.7] | −1.0 [−2.3, +0.2] | −0.3 [−1.4, +0.9] | 0.0 [−1.0, +1.0] |
+| XLM-R base | −4.7 [−5.9, −3.4] | −1.8 [−3.0, −0.7] | −1.3 [−2.4, −0.2] | +0.7 [−0.3, +1.7] |
 
 With less data LoRA also invents more. Slot values that are not in the command, before the validator, all
 seeds together:

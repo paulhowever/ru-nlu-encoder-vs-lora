@@ -1,0 +1,78 @@
+Loading weights:   0%|          | 0/53 [00:00<?, ?it/s]Loading weights: 100%|██████████| 53/53 [00:00<00:00, 48315.17it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: cointegrated/rubert-tiny2
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/60 loss 8.6764 1s
+epoch 2/60 loss 6.7713 2s
+epoch 3/60 loss 4.7310 3s
+epoch 4/60 loss 3.5106 3s
+epoch 5/60 loss 2.4643 4s
+epoch 6/60 loss 1.7740 5s
+epoch 7/60 loss 1.3003 5s
+epoch 8/60 loss 0.9965 6s
+epoch 9/60 loss 0.7597 7s
+epoch 10/60 loss 0.5998 7s
+epoch 11/60 loss 0.4671 8s
+epoch 12/60 loss 0.3638 9s
+epoch 13/60 loss 0.3007 10s
+epoch 14/60 loss 0.2391 10s
+epoch 15/60 loss 0.1971 11s
+epoch 16/60 loss 0.1597 12s
+epoch 17/60 loss 0.1285 13s
+epoch 18/60 loss 0.1139 14s
+epoch 19/60 loss 0.0987 15s
+epoch 20/60 loss 0.0837 15s
+epoch 21/60 loss 0.0678 16s
+epoch 22/60 loss 0.0640 17s
+epoch 23/60 loss 0.0556 18s
+epoch 24/60 loss 0.0514 18s
+epoch 25/60 loss 0.0399 19s
+epoch 26/60 loss 0.0341 20s
+epoch 27/60 loss 0.0338 21s
+epoch 28/60 loss 0.0286 22s
+epoch 29/60 loss 0.0254 23s
+epoch 30/60 loss 0.0262 24s
+epoch 31/60 loss 0.0240 25s
+epoch 32/60 loss 0.0192 25s
+epoch 33/60 loss 0.0183 26s
+epoch 34/60 loss 0.0171 27s
+epoch 35/60 loss 0.0165 28s
+epoch 36/60 loss 0.0145 29s
+epoch 37/60 loss 0.0150 30s
+epoch 38/60 loss 0.0140 31s
+epoch 39/60 loss 0.0122 31s
+epoch 40/60 loss 0.0135 32s
+epoch 41/60 loss 0.0101 33s
+epoch 42/60 loss 0.0114 34s
+epoch 43/60 loss 0.0101 35s
+epoch 44/60 loss 0.0110 36s
+epoch 45/60 loss 0.0089 36s
+epoch 46/60 loss 0.0075 37s
+epoch 47/60 loss 0.0077 38s
+epoch 48/60 loss 0.0085 38s
+epoch 49/60 loss 0.0087 39s
+epoch 50/60 loss 0.0081 40s
+epoch 51/60 loss 0.0093 41s
+epoch 52/60 loss 0.0079 42s
+epoch 53/60 loss 0.0074 42s
+epoch 54/60 loss 0.0094 43s
+epoch 55/60 loss 0.0068 44s
+epoch 56/60 loss 0.0073 45s
+epoch 57/60 loss 0.0069 45s
+epoch 58/60 loss 0.0064 46s
+epoch 59/60 loss 0.0067 47s
+epoch 60/60 loss 0.0073 48s
+rubert-tiny2-p10-s1 dev: intent 0.7742  slot F1 0.5946  exact 0.4791  invented 0
+rubert-tiny2-p10-s1 test: intent 0.7714  slot F1 0.5605  exact 0.4566  invented 0
