@@ -12,7 +12,16 @@ from pathlib import Path
 from statistics import mean, stdev
 
 from runlu import data, errors
-from runlu.run import PREDICTIONS, ROOT, RUNS, SWEEPS, read_predictions, score_part
+from runlu.run import (
+    LENGTHS,
+    PREDICTIONS,
+    ROOT,
+    RUNS,
+    SWEEPS,
+    read_predictions,
+    score_part,
+    settings,
+)
 from runlu.scoring import (
     METRICS,
     bootstrap_interval,
@@ -69,7 +78,9 @@ def _share(fraction: float) -> str:
 def check_same_settings(rows: list[dict]) -> None:
     """Seeds are averaged only when nothing but the seed differs."""
     for row in rows[1:]:
-        for key in ("config", "epochs", "train_size"):
+        if settings(row["config"]) != settings(rows[0]["config"]):
+            raise SystemExit(f"{row['run']} and {rows[0]['run']} differ in config")
+        for key in ("epochs", "train_size"):
             if row[key] != rows[0][key]:
                 raise SystemExit(f"{row['run']} and {rows[0]['run']} differ in {key}")
 
@@ -157,9 +168,10 @@ def build() -> dict:
             "commit": r["commit"],
             "train_size": r["train_size"],
             "seed": r["seed"],
+            "epochs": r["epochs"],
             **{f"dev_{m}": r["dev"][m] for m in METRICS},
         }
-        for r in _rows(SWEEPS)
+        for r in _rows(SWEEPS) + _rows(LENGTHS)
     ]
     return results
 

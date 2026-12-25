@@ -1,6 +1,6 @@
 import pytest
 
-from runlu.next_rate import next_rate
+from runlu.next_rate import next_length, next_rate
 
 
 @pytest.mark.parametrize(
@@ -15,3 +15,17 @@ from runlu.next_rate import next_rate
 )
 def test_the_search_goes_on_only_while_the_best_rate_is_at_an_edge(scores, expected):
     assert next_rate(scores) == (pytest.approx(expected) if expected else None)
+
+
+@pytest.mark.parametrize(
+    ("scores", "expected"),
+    [
+        ({60: 0.20, 120: 0.25, 240: 0.28}, 480),
+        ({60: 0.28, 120: 0.25, 240: 0.24}, 30),
+        ({60: 0.20, 120: 0.28, 240: 0.25}, None),
+        ({120: 0.28, 240: 0.28, 60: 0.2}, None),
+        ({1: 0.3, 2: 0.2}, None),
+    ],
+)
+def test_the_length_of_training_follows_the_same_rule(scores, expected):
+    assert next_length(scores) == expected

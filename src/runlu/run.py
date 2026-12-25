@@ -24,6 +24,7 @@ from runlu.textform import Parse, parse_answer
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "results" / "runs"
 SWEEPS = ROOT / "results" / "sweeps"
+LENGTHS = ROOT / "results" / "lengths"
 PREDICTIONS = ROOT / "results" / "predictions"
 MODELS = Path(os.environ.get("RUNLU_MODELS", ROOT / "models"))
 
@@ -139,13 +140,18 @@ def _run_lora(cfg, train_set, parts, seed, device, epochs, folder):
     return info, answers
 
 
+def settings(cfg: dict) -> dict:
+    """What a row was trained with, except the table of epochs: a row keeps its own number."""
+    # Through JSON, because a row has been through it.
+    return json.loads(json.dumps({k: v for k, v in cfg.items() if k != "epochs"}))
+
+
 def already_done(path: Path, cfg: dict, epochs: int | None) -> bool:
     """True if this very run has a row; a row made with other settings stops the run."""
     if not path.exists():
         return False
     row = json.loads(path.read_text())
-    # Through JSON, because it turns the numeric keys of `epochs` into strings.
-    if row["config"] != json.loads(json.dumps(cfg)) or row["epochs"] != epochs:
+    if settings(row["config"]) != settings(cfg) or row["epochs"] != epochs:
         raise SystemExit(f"{path} was made with other settings; remove it to train again")
     return True
 
@@ -161,6 +167,7 @@ def main() -> None:
     parser.add_argument("--allow-dirty", action="store_true")
     parser.add_argument("--no-write", action="store_true", help="print the scores only")
     parser.add_argument("--sweep-lr", type=float, help="tuning run: this rate, scored on dev only")
+    parser.add_argument("--sweep-epochs", type=int, help="tuning run: this length, dev only")
     parser.add_argument("--keep-weights", action="store_true", help="keep them below 100% too")
     args = parser.parse_args()
 
@@ -170,6 +177,9 @@ def main() -> None:
     if args.sweep_lr:
         cfg["lr"], args.parts = args.sweep_lr, "dev"
         name, rows, keep_answers = f"{name}-lr{args.sweep_lr:g}", SWEEPS, False
+    if args.sweep_epochs:
+        args.epochs, args.parts = args.sweep_epochs, "dev"
+        name, rows, keep_answers = f"{name}-ep{args.sweep_epochs}", LENGTHS, False
     epochs = None if cfg["kind"] == "tfidf" else args.epochs or epochs_for(cfg, args.fraction)
     if not args.no_write and already_done(rows / f"{name}.json", cfg, epochs):
         print(f"{name}: already done")

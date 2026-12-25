@@ -20,6 +20,25 @@ extend() { # config
   done
   echo "$1: the best rate may still be at the edge"
 }
+# How long to train on a small share: the length in use, twice and four times it, then the same
+# edge rule. A share of 1% was first given lengths by hand; this checks them for every model alike.
+#   scripts/sweep.sh lengths <config> <share> <epochs in use>
+length() { # config share epochs
+  local log="results/logs/length-$1-$2-ep$3.log"
+  ${RUNNER:-} uv run python -m runlu.run --config "configs/$1.yaml" --fraction "$2" \
+    --sweep-epochs "$3" >"$log" 2>&1 || echo "FAILED $1 $2 $3"
+  tail -n 1 "$log"
+}
+lengths() {
+  local n
+  for n in "$3" $(($3 * 2)) $(($3 * 4)); do length "$1" "$2" "$n"; done
+  for _ in 1 2; do
+    n=$(uv run python -m runlu.next_rate "$1" --epochs "$2")
+    [ -n "$n" ] || return 0
+    length "$1" "$2" "$n"
+  done
+}
+if [ "${1:-}" = lengths ]; then lengths "$2" "$3" "$4"; exit; fi
 if [ "${1:-}" = extend ]; then extend "$2"; exit; fi
 for lr in 5e-5 1e-4 3e-4; do one rubert-tiny2 "$lr"; done
 for lr in 1e-4 2e-4 5e-4; do one qwen3-0.6b-lora "$lr"; done
