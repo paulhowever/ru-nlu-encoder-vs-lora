@@ -13,5 +13,22 @@
     "device": "mps",
     "machine": "macOS-27.0.1-arm64-arm-64bit",
     "date": "2026-12-25"
+  },
+  {
+    "model": "Qwen/Qwen3-0.6B",
+    "batch_size": 16,
+    "steps": 50,
+    "mean_step_seconds": 0.769,
+    "median_step_seconds": 0.641,
+    "max_step_seconds": 3.992,
+    "steps_per_epoch": 720,
+    "cache_limit_gib": 4.0,
+    "epoch_minutes": 9.2,
+    "peak_gpu_gib": 5.46,
+    "plan": "A",
+    "load_average_before": 7.57,
+    "device": "mps",
+    "machine": "macOS-27.0.1-arm64-arm-64bit",
+    "date": "2026-12-25"
   }
 ]
