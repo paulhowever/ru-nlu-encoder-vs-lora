@@ -1,0 +1,66 @@
+{
+  "run": "rubert-base-p100-s0",
+  "name": "rubert-base",
+  "kind": "encoder",
+  "model": "ai-forever/ruBert-base",
+  "revision": "05f37a2ca9e333fd18f30cd0c96c68d274793c69",
+  "seed": 0,
+  "train_fraction": 1.0,
+  "train_size": 11514,
+  "commit": "373d5b54fbfc",
+  "device": "mps",
+  "machine": "Apple M5, 16 GB",
+  "date": "2026-12-25",
+  "epochs": 10,
+  "config": {
+    "name": "rubert-base",
+    "kind": "encoder",
+    "model": "ai-forever/ruBert-base",
+    "revision": "05f37a2ca9e333fd18f30cd0c96c68d274793c69",
+    "dropout": 0.1,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "head_lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "epochs": {
+      "0.01": 60,
+      "0.1": 30,
+      "0.3": 15,
+      "1.0": 10
+    },
+    "tokenizer": {
+      "do_lower_case": false
+    },
+    "legacy_weights": {
+      "file": "pytorch_model.bin",
+      "sha256": "6ab6521e029933cfd0731798544bf7d51876905752e760919c94e5eb4e37f851",
+      "prefix": "bert."
+    }
+  },
+  "steps": 3600,
+  "train_seconds": 574.1824742919998,
+  "peak_gpu_gib": 5.1345977783203125,
+  "weights_sha256": "4ba7a208c2f44029ba1f4ffce100611934b0d96410e2de9e2f08897b045b3c88",
+  "dev": {
+    "utterances": 2033,
+    "intent_accuracy": 0.8858829316281358,
+    "slot_f1": 0.7840579710144927,
+    "exact_match": 0.6768322675848499,
+    "predicted_slots": 2132,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "test": {
+    "utterances": 2974,
+    "intent_accuracy": 0.8796234028244788,
+    "slot_f1": 0.7607829551359778,
+    "exact_match": 0.6724949562878278,
+    "predicted_slots": 2961,
+    "invented_slots": 0,
+    "invented_share": 0.0,
+    "not_a_substring": 0
+  },
+  "wall_seconds": 587.9058309170014
+}
