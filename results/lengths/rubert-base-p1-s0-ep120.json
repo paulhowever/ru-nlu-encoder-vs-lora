@@ -1,5 +1,5 @@
 {
-  "run": "rubert-base-p1-s0",
+  "run": "rubert-base-p1-s0-ep120",
   "name": "rubert-base",
   "kind": "encoder",
   "model": "ai-forever/ruBert-base",
@@ -7,11 +7,11 @@
   "seed": 0,
   "train_fraction": 0.01,
   "train_size": 115,
-  "commit": "8fc03c3e669d",
+  "commit": "d0e02fccd83c",
   "device": "mps",
   "machine": "Apple M5, 16 GB",
   "date": "2026-12-25",
-  "epochs": 60,
+  "epochs": 120,
   "config": {
     "name": "rubert-base",
     "kind": "encoder",
@@ -38,29 +38,19 @@
       "prefix": "bert."
     }
   },
-  "steps": 240,
-  "train_seconds": 37.13201737499912,
-  "peak_gpu_gib": 4.1345977783203125,
-  "weights_sha256": "b7f6561596215f1058ed9cec500428e4252bc091650f0f4bdfbfe32033b9c24a",
+  "steps": 480,
+  "train_seconds": 75.6203547499972,
+  "peak_gpu_gib": 4.126800537109375,
+  "weights_sha256": "a1ca8663a24b8b65bf3d6517239fcb7e4a853d407c59c0edbc68f0ddb161fe74",
   "dev": {
     "utterances": 2033,
-    "intent_accuracy": 0.4805705853418593,
-    "slot_f1": 0.4361883153715258,
-    "exact_match": 0.2233152975897688,
-    "predicted_slots": 1518,
+    "intent_accuracy": 0.48844072798819477,
+    "slot_f1": 0.4418805884049611,
+    "exact_match": 0.22528283325135268,
+    "predicted_slots": 1459,
     "invented_slots": 0,
     "invented_share": 0.0,
     "not_a_substring": 0
   },
-  "test": {
-    "utterances": 2974,
-    "intent_accuracy": 0.4976462676529926,
-    "slot_f1": 0.4310204081632653,
-    "exact_match": 0.2347007397444519,
-    "predicted_slots": 2088,
-    "invented_slots": 0,
-    "invented_share": 0.0,
-    "not_a_substring": 0
-  },
-  "wall_seconds": 50.093005541999446
+  "wall_seconds": 85.52171991700015
 }

@@ -9,4 +9,4 @@ lr: 5.0e-5  # best of 2e-5, 5e-5, 1e-4, 3e-4 on dev
 head_lr: 1.0e-3
 weight_decay: 0.01
 warmup_fraction: 0.1
-epochs: {0.01: 150, 0.1: 60, 0.3: 40, 1.0: 30}
+epochs: {0.01: 1200, 0.1: 60, 0.3: 40, 1.0: 30}  # 1%: best of 150, 300, 600, 1200, 2400 on dev

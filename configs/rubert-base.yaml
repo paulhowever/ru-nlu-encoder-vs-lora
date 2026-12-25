@@ -9,7 +9,7 @@ lr: 1.0e-4  # best of 2e-5, 3e-5, 5e-5, 1e-4, 2e-4 on dev
 head_lr: 5.0e-4
 weight_decay: 0.01
 warmup_fraction: 0.1
-epochs: {0.01: 60, 0.1: 30, 0.3: 15, 1.0: 10}
+epochs: {0.01: 120, 0.1: 30, 0.3: 15, 1.0: 10}  # 1%: best of 60, 120, 240 on dev
 tokenizer: {do_lower_case: false}  # a cased model that ships no tokenizer settings
 legacy_weights:  # the main branch holds a pickle from before PyTorch 1.6, no safetensors
   file: pytorch_model.bin
