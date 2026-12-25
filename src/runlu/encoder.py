@@ -8,14 +8,16 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import torch
+from huggingface_hub import hf_hub_download
 from safetensors.torch import load_file, save_file
 from torch import nn
 from torch.nn.functional import cross_entropy
 from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 from runlu.batching import length_bucketed_batches, padded_width
-from runlu.data import Slot, spans_from_tags
+from runlu.data import Slot, sha256, spans_from_tags
 from runlu.device import gpu_memory_gib, release_cache, seed_everything
+from runlu.legacy import load_into, read_legacy
 from runlu.textform import Parse
 
 IGNORE = -100
@@ -96,9 +98,18 @@ def load_tokenizer(cfg: dict, **kwargs):
 def load_pretrained(cfg: dict, maps: LabelMaps, device):
     tokenizer = load_tokenizer(cfg)
     kwargs = {} if cfg.get("pooler", False) else {"add_pooling_layer": False}
-    body = AutoModel.from_pretrained(
-        cfg["model"], revision=cfg["revision"], dtype=torch.float32, **kwargs
-    )
+    old = cfg.get("legacy_weights")
+    if old:  # a pickle from before PyTorch 1.6, read with a list of allowed names
+        path = Path(hf_hub_download(cfg["model"], old["file"], revision=cfg["revision"]))
+        if sha256(path) != old["sha256"]:
+            raise ValueError(f"{old['file']} of {cfg['model']} is not the file named in the config")
+        config = AutoConfig.from_pretrained(cfg["model"], revision=cfg["revision"])
+        body = AutoModel.from_config(config, dtype=torch.float32, **kwargs)
+        load_into(body, read_legacy(path), old["prefix"])
+    else:
+        body = AutoModel.from_pretrained(
+            cfg["model"], revision=cfg["revision"], dtype=torch.float32, **kwargs
+        )
     model = JointEncoder(body, len(maps.intents), len(maps.tags), cfg["dropout"])
     return tokenizer, model.to(device)
 

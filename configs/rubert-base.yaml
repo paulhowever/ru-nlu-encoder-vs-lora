@@ -11,3 +11,7 @@ weight_decay: 0.01
 warmup_fraction: 0.1
 epochs: {0.01: 60, 0.1: 30, 0.3: 15, 1.0: 10}
 tokenizer: {do_lower_case: false}  # a cased model that ships no tokenizer settings
+legacy_weights:  # the main branch holds a pickle from before PyTorch 1.6, no safetensors
+  file: pytorch_model.bin
+  sha256: 6ab6521e029933cfd0731798544bf7d51876905752e760919c94e5eb4e37f851
+  prefix: bert.
