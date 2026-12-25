@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9633.89it/s]
+epoch 1/5 step 50/1080 loss 2.6209 27s
+epoch 1/5 step 100/1080 loss 0.5007 53s
+epoch 1/5 step 150/1080 loss 0.4323 79s
+epoch 1/5 step 200/1080 loss 0.3464 105s
+epoch 2/5 step 250/1080 loss 0.2763 131s
+epoch 2/5 step 300/1080 loss 0.2280 155s
+epoch 2/5 step 350/1080 loss 0.2428 181s
+epoch 2/5 step 400/1080 loss 0.2660 206s
+epoch 3/5 step 450/1080 loss 0.1809 233s
+epoch 3/5 step 500/1080 loss 0.1335 256s
+epoch 3/5 step 550/1080 loss 0.1238 282s
+epoch 3/5 step 600/1080 loss 0.1149 309s
+epoch 4/5 step 650/1080 loss 0.1190 335s
+epoch 4/5 step 700/1080 loss 0.0541 362s
+epoch 4/5 step 750/1080 loss 0.0558 387s
+epoch 4/5 step 800/1080 loss 0.0491 412s
+epoch 4/5 step 850/1080 loss 0.0412 437s
+epoch 5/5 step 900/1080 loss 0.0156 463s
+epoch 5/5 step 950/1080 loss 0.0175 488s
+epoch 5/5 step 1000/1080 loss 0.0138 513s
+epoch 5/5 step 1050/1080 loss 0.0124 541s
+epoch 5/5 step 1080/1080 loss 0.0136 560s
+qwen3-0.6b-lora-p30-s1 dev: intent 0.8426  slot F1 0.7212  exact 0.6104  invented 4
+qwen3-0.6b-lora-p30-s1 test: intent 0.8484  slot F1 0.7128  exact 0.6227  invented 7

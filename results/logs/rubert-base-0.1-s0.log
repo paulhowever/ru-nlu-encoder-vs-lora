@@ -1,0 +1,32 @@
+epoch 1/30 loss 6.9970 6s
+epoch 2/30 loss 4.4983 11s
+epoch 3/30 loss 2.3839 17s
+epoch 4/30 loss 1.1294 22s
+epoch 5/30 loss 0.5990 28s
+epoch 6/30 loss 0.3645 33s
+epoch 7/30 loss 0.2004 39s
+epoch 8/30 loss 0.1436 44s
+epoch 9/30 loss 0.1024 50s
+epoch 10/30 loss 0.0650 56s
+epoch 11/30 loss 0.0412 61s
+epoch 12/30 loss 0.0326 67s
+epoch 13/30 loss 0.0231 72s
+epoch 14/30 loss 0.0210 78s
+epoch 15/30 loss 0.0088 83s
+epoch 16/30 loss 0.0068 89s
+epoch 17/30 loss 0.0059 94s
+epoch 18/30 loss 0.0039 100s
+epoch 19/30 loss 0.0032 106s
+epoch 20/30 loss 0.0029 111s
+epoch 21/30 loss 0.0027 117s
+epoch 22/30 loss 0.0028 122s
+epoch 23/30 loss 0.0023 128s
+epoch 24/30 loss 0.0022 133s
+epoch 25/30 loss 0.0024 139s
+epoch 26/30 loss 0.0020 144s
+epoch 27/30 loss 0.0020 150s
+epoch 28/30 loss 0.0019 155s
+epoch 29/30 loss 0.0019 161s
+epoch 30/30 loss 0.0020 167s
+rubert-base-p10-s0 dev: intent 0.8190  slot F1 0.6756  exact 0.5499  invented 0
+rubert-base-p10-s0 test: intent 0.8056  slot F1 0.6611  exact 0.5410  invented 0

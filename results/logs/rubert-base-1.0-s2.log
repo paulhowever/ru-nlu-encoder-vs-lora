@@ -1,0 +1,12 @@
+epoch 1/10 loss 3.1384 55s
+epoch 2/10 loss 0.8585 111s
+epoch 3/10 loss 0.5063 166s
+epoch 4/10 loss 0.3352 222s
+epoch 5/10 loss 0.2189 278s
+epoch 6/10 loss 0.1478 333s
+epoch 7/10 loss 0.0958 389s
+epoch 8/10 loss 0.0597 445s
+epoch 9/10 loss 0.0394 501s
+epoch 10/10 loss 0.0244 557s
+rubert-base-p100-s2 dev: intent 0.8810  slot F1 0.7824  exact 0.6749  invented 0
+rubert-base-p100-s2 test: intent 0.8763  slot F1 0.7674  exact 0.6722  invented 0

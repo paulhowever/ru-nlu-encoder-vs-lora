@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 14122.85it/s]
+epoch 1/3 step 50/2160 loss 2.3367 29s
+epoch 1/3 step 100/2160 loss 0.6675 53s
+epoch 1/3 step 150/2160 loss 0.4381 78s
+epoch 1/3 step 200/2160 loss 0.3504 105s
+epoch 1/3 step 250/2160 loss 0.3703 131s
+epoch 1/3 step 300/2160 loss 0.3297 158s
+epoch 1/3 step 350/2160 loss 0.3269 185s
+epoch 1/3 step 400/2160 loss 0.3228 211s
+epoch 1/3 step 450/2160 loss 0.2988 236s
+epoch 1/3 step 500/2160 loss 0.2786 261s
+epoch 1/3 step 550/2160 loss 0.2701 286s
+epoch 1/3 step 600/2160 loss 0.2870 310s
+epoch 1/3 step 650/2160 loss 0.2287 337s
+epoch 1/3 step 700/2160 loss 0.2322 361s
+epoch 2/3 step 750/2160 loss 0.2264 388s
+epoch 2/3 step 800/2160 loss 0.1750 414s
+epoch 2/3 step 850/2160 loss 0.1879 442s
+epoch 2/3 step 900/2160 loss 0.1658 470s
+epoch 2/3 step 950/2160 loss 0.2095 493s
+epoch 2/3 step 1000/2160 loss 0.1705 518s
+epoch 2/3 step 1050/2160 loss 0.1828 543s
+epoch 2/3 step 1100/2160 loss 0.1807 569s
+epoch 2/3 step 1150/2160 loss 0.1590 595s
+epoch 2/3 step 1200/2160 loss 0.1584 622s
+epoch 2/3 step 1250/2160 loss 0.1444 646s
+epoch 2/3 step 1300/2160 loss 0.1331 674s
+epoch 2/3 step 1350/2160 loss 0.1360 699s
+epoch 2/3 step 1400/2160 loss 0.1323 726s
+epoch 3/3 step 1450/2160 loss 0.1302 753s
+epoch 3/3 step 1500/2160 loss 0.0690 781s
+epoch 3/3 step 1550/2160 loss 0.0692 808s
+epoch 3/3 step 1600/2160 loss 0.0603 834s
+epoch 3/3 step 1650/2160 loss 0.0706 862s
+epoch 3/3 step 1700/2160 loss 0.0798 886s
+epoch 3/3 step 1750/2160 loss 0.0665 911s
+epoch 3/3 step 1800/2160 loss 0.0691 936s
+epoch 3/3 step 1850/2160 loss 0.0564 964s
+epoch 3/3 step 1900/2160 loss 0.0563 990s
+epoch 3/3 step 1950/2160 loss 0.0586 1018s
+epoch 3/3 step 2000/2160 loss 0.0732 1044s
+epoch 3/3 step 2050/2160 loss 0.0594 1071s
+epoch 3/3 step 2100/2160 loss 0.0616 1097s
+epoch 3/3 step 2150/2160 loss 0.0558 1127s
+epoch 3/3 step 2160/2160 loss 0.0811 1132s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen3-0.6b-lora-p100-s2 dev: intent 0.8657  slot F1 0.7713  exact 0.6636  invented 7
+qwen3-0.6b-lora-p100-s2 test: intent 0.8685  slot F1 0.7702  exact 0.6735  invented 2

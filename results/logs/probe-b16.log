@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10266.00it/s]
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "batch_size": 16,
+  "steps": 50,
+  "mean_step_seconds": 5.453,
+  "median_step_seconds": 1.202,
+  "steps_per_epoch": 720,
+  "epoch_minutes": 65.4,
+  "peak_gpu_gib": 9.35,
+  "plan": "cut-down",
+  "load_average_before": 1.84,
+  "device": "mps",
+  "machine": "macOS-27.0.1-arm64-arm-64bit",
+  "date": "2026-12-25"
+}

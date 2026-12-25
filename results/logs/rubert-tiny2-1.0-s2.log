@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/53 [00:00<?, ?it/s]Loading weights: 100%|██████████| 53/53 [00:00<00:00, 49300.98it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: cointegrated/rubert-tiny2
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/30 loss 5.4930 7s
+epoch 2/30 loss 1.7990 14s
+epoch 3/30 loss 1.0941 21s
+epoch 4/30 loss 0.8110 28s
+epoch 5/30 loss 0.6263 35s
+epoch 6/30 loss 0.5035 42s
+epoch 7/30 loss 0.4142 49s
+epoch 8/30 loss 0.3461 56s
+epoch 9/30 loss 0.2899 63s
+epoch 10/30 loss 0.2471 71s
+epoch 11/30 loss 0.2170 78s
+epoch 12/30 loss 0.1939 85s
+epoch 13/30 loss 0.1697 92s
+epoch 14/30 loss 0.1542 106s
+epoch 15/30 loss 0.1384 121s
+epoch 16/30 loss 0.1249 136s
+epoch 17/30 loss 0.1161 150s
+epoch 18/30 loss 0.1059 165s
+epoch 19/30 loss 0.0985 178s
+epoch 20/30 loss 0.0941 193s
+epoch 21/30 loss 0.0859 208s
+epoch 22/30 loss 0.0790 223s
+epoch 23/30 loss 0.0780 238s
+epoch 24/30 loss 0.0696 251s
+epoch 25/30 loss 0.0698 266s
+epoch 26/30 loss 0.0651 281s
+epoch 27/30 loss 0.0589 296s
+epoch 28/30 loss 0.0602 311s
+epoch 29/30 loss 0.0585 324s
+epoch 30/30 loss 0.0572 339s
+rubert-tiny2-p100-s2 dev: intent 0.8544  slot F1 0.7300  exact 0.6109  invented 0
+rubert-tiny2-p100-s2 test: intent 0.8591  slot F1 0.7107  exact 0.6163  invented 0

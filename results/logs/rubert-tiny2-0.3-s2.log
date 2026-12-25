@@ -1,0 +1,58 @@
+Loading weights:   0%|          | 0/53 [00:00<?, ?it/s]Loading weights: 100%|██████████| 53/53 [00:00<00:00, 50339.25it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: cointegrated/rubert-tiny2
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/40 loss 7.3737 2s
+epoch 2/40 loss 3.9755 4s
+epoch 3/40 loss 2.2078 7s
+epoch 4/40 loss 1.4412 9s
+epoch 5/40 loss 1.0351 11s
+epoch 6/40 loss 0.7802 13s
+epoch 7/40 loss 0.6039 15s
+epoch 8/40 loss 0.4880 17s
+epoch 9/40 loss 0.3831 20s
+epoch 10/40 loss 0.3114 22s
+epoch 11/40 loss 0.2578 24s
+epoch 12/40 loss 0.2180 26s
+epoch 13/40 loss 0.1785 28s
+epoch 14/40 loss 0.1503 30s
+epoch 15/40 loss 0.1309 33s
+epoch 16/40 loss 0.1191 35s
+epoch 17/40 loss 0.0981 37s
+epoch 18/40 loss 0.0867 39s
+epoch 19/40 loss 0.0784 41s
+epoch 20/40 loss 0.0699 43s
+epoch 21/40 loss 0.0627 45s
+epoch 22/40 loss 0.0594 48s
+epoch 23/40 loss 0.0536 50s
+epoch 24/40 loss 0.0496 52s
+epoch 25/40 loss 0.0436 54s
+epoch 26/40 loss 0.0397 57s
+epoch 27/40 loss 0.0405 59s
+epoch 28/40 loss 0.0356 61s
+epoch 29/40 loss 0.0341 64s
+epoch 30/40 loss 0.0288 66s
+epoch 31/40 loss 0.0290 68s
+epoch 32/40 loss 0.0260 70s
+epoch 33/40 loss 0.0272 73s
+epoch 34/40 loss 0.0240 75s
+epoch 35/40 loss 0.0261 77s
+epoch 36/40 loss 0.0214 79s
+epoch 37/40 loss 0.0224 81s
+epoch 38/40 loss 0.0212 83s
+epoch 39/40 loss 0.0208 85s
+epoch 40/40 loss 0.0199 88s
+rubert-tiny2-p30-s2 dev: intent 0.8254  slot F1 0.6583  exact 0.5440  invented 0
+rubert-tiny2-p30-s2 test: intent 0.8201  slot F1 0.6365  exact 0.5427  invented 0

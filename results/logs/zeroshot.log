@@ -1,0 +1,10 @@
+{
+  "utterances": 300,
+  "intent_accuracy": 0.6,
+  "slot_f1": 0.05925925925925926,
+  "exact_match": 0.19333333333333333,
+  "predicted_slots": 94,
+  "invented_slots": 49,
+  "invented_share": 0.5212765957446809,
+  "not_a_substring": 43
+}

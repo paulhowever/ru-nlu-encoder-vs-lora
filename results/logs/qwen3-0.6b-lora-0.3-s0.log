@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12311.39it/s]
+epoch 1/5 step 50/1080 loss 2.2552 25s
+epoch 1/5 step 100/1080 loss 0.6117 51s
+epoch 1/5 step 150/1080 loss 0.4178 79s
+epoch 1/5 step 200/1080 loss 0.3421 105s
+epoch 2/5 step 250/1080 loss 0.2530 132s
+epoch 2/5 step 300/1080 loss 0.2553 158s
+epoch 2/5 step 350/1080 loss 0.2196 185s
+epoch 2/5 step 400/1080 loss 0.2238 210s
+epoch 3/5 step 450/1080 loss 0.1973 236s
+epoch 3/5 step 500/1080 loss 0.1181 264s
+epoch 3/5 step 550/1080 loss 0.1152 291s
+epoch 3/5 step 600/1080 loss 0.1273 316s
+epoch 4/5 step 650/1080 loss 0.1076 341s
+epoch 4/5 step 700/1080 loss 0.0504 368s
+epoch 4/5 step 750/1080 loss 0.0443 395s
+epoch 4/5 step 800/1080 loss 0.0523 423s
+epoch 4/5 step 850/1080 loss 0.0353 449s
+epoch 5/5 step 900/1080 loss 0.0281 474s
+epoch 5/5 step 950/1080 loss 0.0108 503s
+epoch 5/5 step 1000/1080 loss 0.0143 529s
+epoch 5/5 step 1050/1080 loss 0.0104 554s
+epoch 5/5 step 1080/1080 loss 0.0111 569s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen3-0.6b-lora-p30-s0 dev: intent 0.8455  slot F1 0.7222  exact 0.6217  invented 3
+qwen3-0.6b-lora-p30-s0 test: intent 0.8463  slot F1 0.7193  exact 0.6224  invented 7

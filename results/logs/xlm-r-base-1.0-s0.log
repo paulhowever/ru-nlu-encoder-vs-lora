@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 23407.97it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lm_head.layer_norm.bias     | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+lm_head.bias                | UNEXPECTED |  | 
+lm_head.dense.bias          | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+lm_head.dense.weight        | UNEXPECTED |  | 
+lm_head.layer_norm.weight   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/10 loss 4.6135 130s
+epoch 2/10 loss 1.3148 257s
+epoch 3/10 loss 0.8097 384s
+epoch 4/10 loss 0.6014 511s
+epoch 5/10 loss 0.4651 637s
+epoch 6/10 loss 0.3634 759s
+epoch 7/10 loss 0.2901 886s
+epoch 8/10 loss 0.2339 1012s
+epoch 9/10 loss 0.1984 1141s
+epoch 10/10 loss 0.1716 1268s
+xlm-r-base-p100-s0 dev: intent 0.8746  slot F1 0.7668  exact 0.6562  invented 0
+xlm-r-base-p100-s0 test: intent 0.8796  slot F1 0.7539  exact 0.6762  invented 0

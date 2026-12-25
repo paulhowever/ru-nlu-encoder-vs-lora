@@ -1,0 +1,75 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 24892.39it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lm_head.dense.weight        | UNEXPECTED |  | 
+lm_head.layer_norm.weight   | UNEXPECTED |  | 
+lm_head.bias                | UNEXPECTED |  | 
+lm_head.layer_norm.bias     | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+lm_head.dense.bias          | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/60 loss 8.9174 8s
+epoch 2/60 loss 6.3789 15s
+epoch 3/60 loss 5.3471 23s
+epoch 4/60 loss 4.9042 30s
+epoch 5/60 loss 3.9558 38s
+epoch 6/60 loss 3.0143 46s
+epoch 7/60 loss 2.2773 53s
+epoch 8/60 loss 1.7613 61s
+epoch 9/60 loss 1.3245 69s
+epoch 10/60 loss 0.9973 76s
+epoch 11/60 loss 0.7775 84s
+epoch 12/60 loss 0.5757 92s
+epoch 13/60 loss 0.4551 99s
+epoch 14/60 loss 0.3655 107s
+epoch 15/60 loss 0.2747 115s
+epoch 16/60 loss 0.2232 122s
+epoch 17/60 loss 0.1724 130s
+epoch 18/60 loss 0.1415 138s
+epoch 19/60 loss 0.1165 145s
+epoch 20/60 loss 0.0899 153s
+epoch 21/60 loss 0.0850 161s
+epoch 22/60 loss 0.0740 168s
+epoch 23/60 loss 0.0555 176s
+epoch 24/60 loss 0.0495 184s
+epoch 25/60 loss 0.0407 191s
+epoch 26/60 loss 0.0303 199s
+epoch 27/60 loss 0.0251 207s
+epoch 28/60 loss 0.0215 214s
+epoch 29/60 loss 0.0184 222s
+epoch 30/60 loss 0.0155 230s
+epoch 31/60 loss 0.0135 238s
+epoch 32/60 loss 0.0215 245s
+epoch 33/60 loss 0.0140 253s
+epoch 34/60 loss 0.0080 261s
+epoch 35/60 loss 0.0104 268s
+epoch 36/60 loss 0.0080 276s
+epoch 37/60 loss 0.0081 284s
+epoch 38/60 loss 0.0042 292s
+epoch 39/60 loss 0.0046 299s
+epoch 40/60 loss 0.0049 307s
+epoch 41/60 loss 0.0039 315s
+epoch 42/60 loss 0.0040 322s
+epoch 43/60 loss 0.0047 330s
+epoch 44/60 loss 0.0027 338s
+epoch 45/60 loss 0.0022 346s
+epoch 46/60 loss 0.0044 353s
+epoch 47/60 loss 0.0023 361s
+epoch 48/60 loss 0.0166 369s
+epoch 49/60 loss 0.0027 377s
+epoch 50/60 loss 0.0033 384s
+epoch 51/60 loss 0.0016 392s
+epoch 52/60 loss 0.0025 400s
+epoch 53/60 loss 0.0023 407s
+epoch 54/60 loss 0.0032 415s
+epoch 55/60 loss 0.0012 423s
+epoch 56/60 loss 0.0022 431s
+epoch 57/60 loss 0.0106 438s
+epoch 58/60 loss 0.0013 446s
+epoch 59/60 loss 0.0061 454s
+epoch 60/60 loss 0.0015 462s
+xlm-r-base-p10-s0-ep60 dev: intent 0.7939  slot F1 0.6590  exact 0.5293  invented 0

@@ -1,0 +1,17 @@
+epoch 1/15 loss 5.2416 18s
+epoch 2/15 loss 1.6482 35s
+epoch 3/15 loss 0.7982 52s
+epoch 4/15 loss 0.4379 69s
+epoch 5/15 loss 0.2617 86s
+epoch 6/15 loss 0.1664 103s
+epoch 7/15 loss 0.1016 121s
+epoch 8/15 loss 0.0703 140s
+epoch 9/15 loss 0.0458 158s
+epoch 10/15 loss 0.0323 178s
+epoch 11/15 loss 0.0211 196s
+epoch 12/15 loss 0.0127 215s
+epoch 13/15 loss 0.0076 233s
+epoch 14/15 loss 0.0048 252s
+epoch 15/15 loss 0.0042 273s
+rubert-base-p30-s2 dev: intent 0.8588  slot F1 0.7411  exact 0.6286  invented 0
+rubert-base-p30-s2 test: intent 0.8473  slot F1 0.7326  exact 0.6268  invented 0

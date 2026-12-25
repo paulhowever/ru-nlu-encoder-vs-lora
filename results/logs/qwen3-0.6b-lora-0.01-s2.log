@@ -1,0 +1,7 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11737.23it/s]
+epoch 7/20 step 50/160 loss 1.1612 26s
+epoch 13/20 step 100/160 loss 0.0356 52s
+epoch 19/20 step 150/160 loss 0.0008 78s
+epoch 20/20 step 160/160 loss 0.0005 83s
+qwen3-0.6b-lora-p1-s2 dev: intent 0.6080  slot F1 0.3708  exact 0.2661  invented 91
+qwen3-0.6b-lora-p1-s2 test: intent 0.5901  slot F1 0.3767  exact 0.2767  invented 117

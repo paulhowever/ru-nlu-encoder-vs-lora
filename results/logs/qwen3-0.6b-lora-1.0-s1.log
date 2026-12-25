@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11389.01it/s]
+epoch 1/3 step 50/2160 loss 2.9304 27s
+epoch 1/3 step 100/2160 loss 0.5223 57s
+epoch 1/3 step 150/2160 loss 0.4481 83s
+epoch 1/3 step 200/2160 loss 0.4256 108s
+epoch 1/3 step 250/2160 loss 0.3925 134s
+epoch 1/3 step 300/2160 loss 0.3357 161s
+epoch 1/3 step 350/2160 loss 0.3200 186s
+epoch 1/3 step 400/2160 loss 0.2877 210s
+epoch 1/3 step 450/2160 loss 0.3170 236s
+epoch 1/3 step 500/2160 loss 0.2589 262s
+epoch 1/3 step 550/2160 loss 0.2581 289s
+epoch 1/3 step 600/2160 loss 0.2409 315s
+epoch 1/3 step 650/2160 loss 0.2649 339s
+epoch 1/3 step 700/2160 loss 0.2596 365s
+epoch 2/3 step 750/2160 loss 0.1924 390s
+epoch 2/3 step 800/2160 loss 0.1636 416s
+epoch 2/3 step 850/2160 loss 0.1536 443s
+epoch 2/3 step 900/2160 loss 0.1850 467s
+epoch 2/3 step 950/2160 loss 0.1722 492s
+epoch 2/3 step 1000/2160 loss 0.1690 516s
+epoch 2/3 step 1050/2160 loss 0.1658 544s
+epoch 2/3 step 1100/2160 loss 0.1607 570s
+epoch 2/3 step 1150/2160 loss 0.1733 595s
+epoch 2/3 step 1200/2160 loss 0.1530 623s
+epoch 2/3 step 1250/2160 loss 0.1627 649s
+epoch 2/3 step 1300/2160 loss 0.1611 673s
+epoch 2/3 step 1350/2160 loss 0.1461 699s
+epoch 2/3 step 1400/2160 loss 0.1426 726s
+epoch 3/3 step 1450/2160 loss 0.1216 752s
+epoch 3/3 step 1500/2160 loss 0.0656 777s
+epoch 3/3 step 1550/2160 loss 0.0622 801s
+epoch 3/3 step 1600/2160 loss 0.0754 827s
+epoch 3/3 step 1650/2160 loss 0.0776 855s
+epoch 3/3 step 1700/2160 loss 0.0657 880s
+epoch 3/3 step 1750/2160 loss 0.0615 906s
+epoch 3/3 step 1800/2160 loss 0.0714 933s
+epoch 3/3 step 1850/2160 loss 0.0819 959s
+epoch 3/3 step 1900/2160 loss 0.0617 985s
+epoch 3/3 step 1950/2160 loss 0.0614 1011s
+epoch 3/3 step 2000/2160 loss 0.0661 1036s
+epoch 3/3 step 2050/2160 loss 0.0666 1059s
+epoch 3/3 step 2100/2160 loss 0.0549 1087s
+epoch 3/3 step 2150/2160 loss 0.0468 1113s
+epoch 3/3 step 2160/2160 loss 0.0715 1118s
+qwen3-0.6b-lora-p100-s1 dev: intent 0.8682  slot F1 0.7650  exact 0.6670  invented 4
+qwen3-0.6b-lora-p100-s1 test: intent 0.8722  slot F1 0.7688  exact 0.6675  invented 3

@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/53 [00:00<?, ?it/s]Loading weights: 100%|██████████| 53/53 [00:00<00:00, 26568.44it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: cointegrated/rubert-tiny2
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+bert.pooler.dense.bias                     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+bert.pooler.dense.weight                   | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/30 loss 5.5249 16s
+epoch 2/30 loss 1.7799 30s
+epoch 3/30 loss 1.0870 45s
+epoch 4/30 loss 0.8042 63s
+epoch 5/30 loss 0.6293 80s
+epoch 6/30 loss 0.5043 95s
+epoch 7/30 loss 0.4104 110s
+epoch 8/30 loss 0.3418 125s
+epoch 9/30 loss 0.2880 139s
+epoch 10/30 loss 0.2494 154s
+epoch 11/30 loss 0.2148 169s
+epoch 12/30 loss 0.1873 184s
+epoch 13/30 loss 0.1689 199s
+epoch 14/30 loss 0.1507 214s
+epoch 15/30 loss 0.1405 228s
+epoch 16/30 loss 0.1271 242s
+epoch 17/30 loss 0.1177 257s
+epoch 18/30 loss 0.1060 272s
+epoch 19/30 loss 0.0996 286s
+epoch 20/30 loss 0.0916 301s
+epoch 21/30 loss 0.0874 316s
+epoch 22/30 loss 0.0785 330s
+epoch 23/30 loss 0.0765 345s
+epoch 24/30 loss 0.0710 360s
+epoch 25/30 loss 0.0673 374s
+epoch 26/30 loss 0.0625 389s
+epoch 27/30 loss 0.0647 404s
+epoch 28/30 loss 0.0603 418s
+epoch 29/30 loss 0.0572 431s
+epoch 30/30 loss 0.0571 438s
+rubert-tiny2-p100-s0 dev: intent 0.8524  slot F1 0.7252  exact 0.6080  invented 0
+rubert-tiny2-p100-s0 test: intent 0.8611  slot F1 0.7039  exact 0.6187  invented 0

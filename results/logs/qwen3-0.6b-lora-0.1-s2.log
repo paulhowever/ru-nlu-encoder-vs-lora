@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11069.68it/s]
+epoch 1/8 step 50/576 loss 2.3570 25s
+epoch 2/8 step 100/576 loss 0.3850 53s
+epoch 3/8 step 150/576 loss 0.2842 79s
+epoch 3/8 step 200/576 loss 0.1790 104s
+epoch 4/8 step 250/576 loss 0.1287 131s
+epoch 5/8 step 300/576 loss 0.1013 158s
+epoch 5/8 step 350/576 loss 0.0619 184s
+epoch 6/8 step 400/576 loss 0.0280 212s
+epoch 7/8 step 450/576 loss 0.0081 241s
+epoch 7/8 step 500/576 loss 0.0044 268s
+epoch 8/8 step 550/576 loss 0.0020 294s
+epoch 8/8 step 576/576 loss 0.0013 308s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen3-0.6b-lora-p10-s2 dev: intent 0.8018  slot F1 0.6597  exact 0.5421  invented 14
+qwen3-0.6b-lora-p10-s2 test: intent 0.8083  slot F1 0.6453  exact 0.5474  invented 25

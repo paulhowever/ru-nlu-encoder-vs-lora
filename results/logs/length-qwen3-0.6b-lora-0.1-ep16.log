@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 10182.65it/s]
+epoch 1/16 step 50/1152 loss 2.6293 25s
+epoch 2/16 step 100/1152 loss 0.4910 51s
+epoch 3/16 step 150/1152 loss 0.3163 77s
+epoch 3/16 step 200/1152 loss 0.2141 103s
+epoch 4/16 step 250/1152 loss 0.1670 130s
+epoch 5/16 step 300/1152 loss 0.1393 156s
+epoch 5/16 step 350/1152 loss 0.1020 181s
+epoch 6/16 step 400/1152 loss 0.0808 207s
+epoch 7/16 step 450/1152 loss 0.0586 231s
+epoch 7/16 step 500/1152 loss 0.0384 258s
+epoch 8/16 step 550/1152 loss 0.0275 284s
+epoch 9/16 step 600/1152 loss 0.0279 311s
+epoch 10/16 step 650/1152 loss 0.0276 335s
+epoch 10/16 step 700/1152 loss 0.0109 361s
+epoch 11/16 step 750/1152 loss 0.0050 388s
+epoch 12/16 step 800/1152 loss 0.0016 413s
+epoch 12/16 step 850/1152 loss 0.0012 440s
+epoch 13/16 step 900/1152 loss 0.0005 466s
+epoch 14/16 step 950/1152 loss 0.0003 491s
+epoch 14/16 step 1000/1152 loss 0.0003 517s
+epoch 15/16 step 1050/1152 loss 0.0003 544s
+epoch 16/16 step 1100/1152 loss 0.0003 568s
+epoch 16/16 step 1150/1152 loss 0.0003 595s
+epoch 16/16 step 1152/1152 loss 0.0002 595s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen3-0.6b-lora-p10-s0-ep16 dev: intent 0.7973  slot F1 0.6461  exact 0.5298  invented 16

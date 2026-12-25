@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11881.12it/s]
+epoch 7/40 step 50/320 loss 1.4950 24s
+epoch 13/40 step 100/320 loss 0.0517 48s
+epoch 19/40 step 150/320 loss 0.0086 72s
+epoch 25/40 step 200/320 loss 0.0003 96s
+epoch 32/40 step 250/320 loss 0.0002 121s
+epoch 38/40 step 300/320 loss 0.0002 144s
+epoch 40/40 step 320/320 loss 0.0002 154s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen3-0.6b-lora-p1-s0-ep40 dev: intent 0.6576  slot F1 0.3723  exact 0.2932  invented 84

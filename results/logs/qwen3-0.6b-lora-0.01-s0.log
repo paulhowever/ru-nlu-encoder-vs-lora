@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 12474.33it/s]
+epoch 7/20 step 50/160 loss 1.2273 24s
+epoch 13/20 step 100/160 loss 0.0258 49s
+epoch 19/20 step 150/160 loss 0.0006 73s
+epoch 20/20 step 160/160 loss 0.0006 78s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+qwen3-0.6b-lora-p1-s0 dev: intent 0.6340  slot F1 0.3914  exact 0.2932  invented 78
+qwen3-0.6b-lora-p1-s0 test: intent 0.6237  slot F1 0.3725  exact 0.2905  invented 85

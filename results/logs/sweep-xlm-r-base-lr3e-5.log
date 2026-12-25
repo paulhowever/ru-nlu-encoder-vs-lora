@@ -1,0 +1,45 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 14960.67it/s]
+[transformers] [1mXLMRobertaModel LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+lm_head.bias                | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+lm_head.layer_norm.bias     | UNEXPECTED |  | 
+lm_head.dense.weight        | UNEXPECTED |  | 
+lm_head.layer_norm.weight   | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+lm_head.dense.bias          | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+epoch 1/30 loss 8.5868 8s
+epoch 2/30 loss 5.4958 16s
+epoch 3/30 loss 4.9725 24s
+epoch 4/30 loss 3.8424 32s
+epoch 5/30 loss 2.7704 40s
+epoch 6/30 loss 2.0483 49s
+epoch 7/30 loss 1.5225 57s
+epoch 8/30 loss 1.2089 65s
+epoch 9/30 loss 0.9260 73s
+epoch 10/30 loss 0.6998 82s
+epoch 11/30 loss 0.5586 90s
+epoch 12/30 loss 0.4564 98s
+epoch 13/30 loss 0.3564 106s
+epoch 14/30 loss 0.2979 115s
+epoch 15/30 loss 0.2474 123s
+epoch 16/30 loss 0.1998 132s
+epoch 17/30 loss 0.1561 140s
+epoch 18/30 loss 0.1322 149s
+epoch 19/30 loss 0.1094 159s
+epoch 20/30 loss 0.0912 167s
+epoch 21/30 loss 0.0764 175s
+epoch 22/30 loss 0.0689 184s
+epoch 23/30 loss 0.0524 193s
+epoch 24/30 loss 0.0462 201s
+epoch 25/30 loss 0.0451 210s
+epoch 26/30 loss 0.0393 219s
+epoch 27/30 loss 0.0313 227s
+epoch 28/30 loss 0.0319 236s
+epoch 29/30 loss 0.0347 244s
+epoch 30/30 loss 0.0309 252s
+xlm-r-base-p10-s0-lr3e-05 dev: intent 0.7964  slot F1 0.6539  exact 0.5303  invented 0
