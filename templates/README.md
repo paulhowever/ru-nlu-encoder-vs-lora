@@ -29,8 +29,8 @@ are in the [report](docs/report.md#cost-of-one-request).
   [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}], XLM-R minus LoRA
   {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}}
   [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]: no difference this test set can show.
-  In the fastest engines LoRA falls behind, because four-bit weights cost it accuracy: ruBert-base
-  minus LoRA is {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}].
+  In the fastest engines ruBert-base is ahead, because four-bit weights cost LoRA accuracy: the
+  difference is {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}].
 - **Little data is where LoRA wins:** SMALLDATA
 - **Invented values:** LoRA wrote {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} slot values out of
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} that are not in the command. A few lines of code
