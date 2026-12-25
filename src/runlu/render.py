@@ -46,10 +46,16 @@ FORMATS = {
 
 
 def lookup(results, path: str):
-    value = results
-    for key in path.split("."):
-        value = value[int(key)] if isinstance(value, list) else value[key]
-    return value
+    """Follow a dotted path. A key may hold dots itself, as `qwen3-0.6b-lora` does."""
+    if isinstance(results, list):
+        key, _, rest = path.partition(".")
+        return lookup(results[int(key)], rest) if rest else results[int(key)]
+    if path in results:
+        return results[path]
+    for key in sorted(results, key=len, reverse=True):
+        if path.startswith(key + "."):
+            return lookup(results[key], path[len(key) + 1 :])
+    raise KeyError(path)
 
 
 def render(template: str, results: dict) -> str:
