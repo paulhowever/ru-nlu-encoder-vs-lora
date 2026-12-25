@@ -10,7 +10,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from runlu.render import RESULTS, ROOT
+from runlu.render import FORMATS, RESULTS, ROOT
 
 OUT = ROOT / "docs" / "img"
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
@@ -22,13 +22,28 @@ CURVES = (
     ("rubert-base", "ruBert-base", AQUA),
     ("rubert-tiny2", "rubert-tiny2", YELLOW),
 )
+MODELS = {
+    "rubert-tiny2": "rubert-tiny2",
+    "rubert-base": "ruBert-base",
+    "xlm-r-base": "XLM-R base",
+    "qwen3-0.6b-lora": "LoRA",
+}
+ENGINES = {
+    "cpu": ("PyTorch", "cpu"),
+    "onnx-int8-cpu": ("ONNX int8", "cpu"),
+    "mps": ("PyTorch", "gpu"),
+    "mlx-4bit": ("MLX 4-bit", "gpu"),
+    "vllm": ("vLLM-Metal", "gpu"),
+}
 WORDS = {
     "en": {
         "curve": "Exact match by the number of labelled commands",
         "labelled": "Labelled training commands (log scale)",
         "exact": "Exact match on test, %",
-        "cost": "Exact match and the time of one request",
-        "latency": "Median time of one request, ms (log scale)",
+        "cost": "Time of one request: median and 95th percentile",
+        "latency": "Milliseconds (log scale)",
+        "cpu": "CPU",
+        "gpu": "GPU",
         "encoder": "Encoder",
         "llm": "Qwen3-0.6B + LoRA",
     },
@@ -36,9 +51,11 @@ WORDS = {
         "curve": "Точное совпадение и число размеченных команд",
         "labelled": "Размеченных команд в обучении (лог. шкала)",
         "exact": "Точное совпадение на test, %",
-        "cost": "Точное совпадение и время одного запроса",
-        "latency": "Медиана времени одного запроса, мс (лог. шкала)",
-        "encoder": "Кодировщик",
+        "cost": "Время одного запроса: медиана и 95-й перцентиль",
+        "latency": "Миллисекунды (лог. шкала)",
+        "cpu": "CPU",
+        "gpu": "GPU",
+        "encoder": "Энкодер",
         "llm": "Qwen3-0.6B + LoRA",
     },
 }
@@ -97,13 +114,18 @@ def learning_curve(results: dict, lang: str) -> None:
 
 
 def cost(results: dict, lang: str) -> None:
+    """One line per model and engine: a dot at the median, a bar up to the 95th percentile."""
     words = WORDS[lang]
-    fig, ax = _axes(words["cost"], words["latency"], words["exact"])
+    fig, ax = _axes(words["cost"], words["latency"], "")
+    fig.set_size_inches(8, 5.4)
+    rows = sorted(results["cost"].items(), key=lambda item: -item[1]["p50_ms"])
     for kind, color in (("encoder", BLUE), ("lora", ORANGE)):
-        rows = [r for r in results["cost"].values() if r["kind"] == kind]
+        at = [i for i, (_, r) in enumerate(rows) if r["kind"] == kind]
+        low, high = ([rows[i][1][key] for i in at] for key in ("p50_ms", "p95_ms"))
+        ax.hlines(at, low, high, color=color, linewidth=2)
         ax.scatter(
-            [r["p50_ms"] for r in rows],
-            [r["exact_match"] * 100 for r in rows],
+            low,
+            at,
             s=70,
             color=color,
             edgecolor="white",
@@ -111,24 +133,30 @@ def cost(results: dict, lang: str) -> None:
             zorder=3,
             label=words["encoder" if kind == "encoder" else "llm"],
         )
-    for name, r in results["cost"].items():
+    for i, (_, r) in enumerate(rows):
         ax.annotate(
-            name,
-            (r["p50_ms"], r["exact_match"] * 100),
-            xytext=(0, 9),
+            FORMATS["ms"](r["p50_ms"]),
+            (r["p50_ms"], i),
+            xytext=(-8, 0),
             textcoords="offset points",
-            ha="center",
-            fontsize=8.5,
+            ha="right",
+            va="center",
+            fontsize=9,
             color=INK,
         )
-    lowest = min(r["p50_ms"] for r in results["cost"].values())
-    highest = max(r["p50_ms"] for r in results["cost"].values())
-    ticks = [
-        t for t in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if lowest / 2 <= t <= highest * 2
-    ]
+    names = []
+    for name, _ in rows:
+        model, engine = next((m, e) for m in MODELS for e in ENGINES if name == f"{m}-{e}")
+        engine_name, place = ENGINES[engine]
+        names.append(f"{MODELS[model]}, {engine_name}, {words[place]}")
+    ax.set_yticks(range(len(rows)), names)
+    ax.tick_params(axis="y", labelcolor=INK)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=GRID, linewidth=1)
+    ax.set_xlim(min(r["p50_ms"] for _, r in rows) / 2, max(r["p95_ms"] for _, r in rows) * 1.5)
+    ticks = [t for t in (0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500) if ax.get_xlim()[1] > t]
     ax.set_xticks(ticks, [str(t) for t in ticks])
-    ax.margins(x=0.14, y=0.18)
-    ax.legend(frameon=False, labelcolor=INK, fontsize=10, loc="best")
+    ax.legend(frameon=False, labelcolor=INK, fontsize=10, loc="upper right")
     fig.tight_layout()
     fig.savefig(OUT / f"cost.{lang}.png")
     plt.close(fig)

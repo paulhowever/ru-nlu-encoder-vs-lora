@@ -171,7 +171,7 @@ after another; requests per second from the whole test set in batches of {{cost.
 - vLLM starts to pay off when many requests come at once. A Mac shows little of that; a CUDA
   server was not measured.
 
-![Exact match and the time of one request](img/cost.en.png)
+![Time of one request, median and 95th percentile](img/cost.en.png)
 
 ## A larger model without training
 
