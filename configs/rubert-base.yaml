@@ -5,7 +5,7 @@ model: ai-forever/ruBert-base
 revision: 05f37a2ca9e333fd18f30cd0c96c68d274793c69
 dropout: 0.1
 batch_size: 32
-lr: 3.0e-5
+lr: 1.0e-4  # best of 2e-5, 3e-5, 5e-5, 1e-4, 2e-4 on dev
 head_lr: 5.0e-4
 weight_decay: 0.01
 warmup_fraction: 0.1
