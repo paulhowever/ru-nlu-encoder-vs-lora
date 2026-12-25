@@ -7,10 +7,9 @@ A voice assistant turns «разбуди меня в пять утра» into an
 writes the answer as text. This project measures when the second one is worth it: accuracy, labelled
 data, latency, memory and invented values, on the Russian part of the open MASSIVE dataset.
 
-**Answer: from about 1,151 labelled commands up, the LLM is not worth it.** Trained on all
-11,514 commands, both kinds of model understand about two thirds of the test
-commands completely, and the encoder answers in 2.3 ms on
-a CPU where the LLM needs 49 ms on a GPU.
+**Answer: only when labelled commands are very few.** With 115 of them LoRA is clearly
+ahead. With 1,151 its lead is about a point, and with all 11,514 it is gone. Meanwhile the
+encoder answers in 2.3 ms on a CPU, and the LLM needs 49 ms on a GPU.
 
 | Full training set | Intent accuracy, % | Slot F1, % | Exact match, % | Fastest engine | One request, median | Exact match there, % | Peak memory |
 |---|---|---|---|---|---|---|---|
@@ -31,12 +30,12 @@ are in the [report](docs/report.md#cost-of-one-request).
   [−0.3, +1.7]: no difference this test set can show.
   In the fastest engines ruBert-base is ahead, because four-bit weights cost LoRA accuracy: the
   difference is +1.9 [+0.5, +3.3].
-- **Little data is where LoRA wins:** with 115 training commands it gets 30.0% exact match and the best
-  encoder, XLM-R, 25.4%. With 1,151 commands XLM-R minus LoRA is already only
-  −1.5 [−2.8, −0.1] points.
+- **Little data is where LoRA wins:** with 115 training commands it gets
+  30.0% exact match and the best encoder, XLM-R, 25.4%. With 1,151, ruBert-base
+  minus LoRA is −1.1 [−2.5, +0.3] points and XLM-R minus LoRA −1.5 [−2.8, −0.1].
 - **Invented values:** LoRA wrote 8 slot values out of
   8,495 that are not in the command. A few lines of code
-  catch them. An encoder cannot invent any.
+  catch them. With 115 training commands it was 3.8% of its values. An encoder cannot invent any.
 - **Not done:** a larger LLM (Qwen3-1.7B) and a CUDA server with vLLM, for which a
   [script](kaggle/qwen3_1p7b_lora_vllm.py) is ready but was not run; real speech and recognition errors.
 

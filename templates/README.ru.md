@@ -7,11 +7,9 @@
 пишет ответ текстом. Здесь измерено, когда второй путь оправдан: точность, объём разметки, задержка,
 память и выдуманные значения. Данные открытые: русская часть MASSIVE.
 
-**Ответ: примерно от {{data.subset_sizes.p10|int}} размеченных команд LLM себя не оправдывает.** После
-обучения на всех {{data.subset_sizes.p100|int}} командах модели обоих видов полностью верно разбирают
-около двух третей тестовых команд, но энкодер отвечает за
-{{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс на процессоре, а LLM за
-{{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс на GPU.
+**Ответ: только когда размеченных команд совсем мало.** На {{data.subset_sizes.p1|int}} командах LoRA заметно
+впереди. На {{data.subset_sizes.p10|int}} её преимущество около одного пункта, а на всех {{data.subset_sizes.p100|int}} его уже нет. При
+этом энкодер отвечает за {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс на процессоре, а LLM за {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс на GPU.
 
 | Все обучающие данные | Точность намерения, % | F1 по слотам, % | Точное совпадение, % | Самый быстрый движок | Один запрос, медиана | Точное совпадение в нём, % | Пик памяти |
 |---|---|---|---|---|---|---|---|
@@ -33,12 +31,13 @@
   [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]. Такую разницу этот тест не различает.
   В самых быстрых движках ruBert-base впереди, потому что LoRA теряет точность на четырёхбитных весах:
   разность {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] п. п.
-- **LoRA выигрывает, когда разметки мало.** На {{data.subset_sizes.p1|int}} обучающих командах у неё {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% точных совпадений, у лучшего
-  энкодера, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. На {{data.subset_sizes.p10|int}} командах разность XLM-R и LoRA уже всего
-  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п.
+- **LoRA выигрывает, когда разметки мало.** На {{data.subset_sizes.p1|int}} обучающих командах у неё
+  {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% точных совпадений, у лучшего энкодера, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. На {{data.subset_sizes.p10|int}} командах
+  разность ruBert-base и LoRA {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п., XLM-R и LoRA {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п.
 - **Выдуманные значения.** {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} из
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} значений слотов, которые написала LoRA, в команде
-  нет. Их отсекает короткая проверка в коде. Энкодер выдумать значение не может.
+  нет. Их отсекает короткая проверка в коде. При
+  {{data.subset_sizes.p1|int}} обучающих командах таких значений было {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}%. Энкодер выдумать значение не может.
 - **Не сделано:** LLM крупнее (Qwen3-1.7B) и сервер с CUDA и vLLM. [Скрипт](kaggle/qwen3_1p7b_lora_vllm.py)
   готов, но не запускался. Живая речь и ошибки распознавания не проверялись.
 

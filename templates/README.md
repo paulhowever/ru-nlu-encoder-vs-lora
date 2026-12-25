@@ -7,10 +7,9 @@ A voice assistant turns «разбуди меня в пять утра» into an
 writes the answer as text. This project measures when the second one is worth it: accuracy, labelled
 data, latency, memory and invented values, on the Russian part of the open MASSIVE dataset.
 
-**Answer: from about {{data.subset_sizes.p10|int}} labelled commands up, the LLM is not worth it.** Trained on all
-{{data.subset_sizes.p100|int}} commands, both kinds of model understand about two thirds of the test
-commands completely, and the encoder answers in {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms on
-a CPU where the LLM needs {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms on a GPU.
+**Answer: only when labelled commands are very few.** With {{data.subset_sizes.p1|int}} of them LoRA is clearly
+ahead. With {{data.subset_sizes.p10|int}} its lead is about a point, and with all {{data.subset_sizes.p100|int}} it is gone. Meanwhile the
+encoder answers in {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms on a CPU, and the LLM needs {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms on a GPU.
 
 | Full training set | Intent accuracy, % | Slot F1, % | Exact match, % | Fastest engine | One request, median | Exact match there, % | Peak memory |
 |---|---|---|---|---|---|---|---|
@@ -31,12 +30,12 @@ are in the [report](docs/report.md#cost-of-one-request).
   [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]: no difference this test set can show.
   In the fastest engines ruBert-base is ahead, because four-bit weights cost LoRA accuracy: the
   difference is {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}].
-- **Little data is where LoRA wins:** with {{data.subset_sizes.p1|int}} training commands it gets {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% exact match and the best
-  encoder, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. With {{data.subset_sizes.p10|int}} commands XLM-R minus LoRA is already only
-  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] points.
+- **Little data is where LoRA wins:** with {{data.subset_sizes.p1|int}} training commands it gets
+  {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% exact match and the best encoder, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. With {{data.subset_sizes.p10|int}}, ruBert-base
+  minus LoRA is {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] points and XLM-R minus LoRA {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}].
 - **Invented values:** LoRA wrote {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} slot values out of
   {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} that are not in the command. A few lines of code
-  catch them. An encoder cannot invent any.
+  catch them. With {{data.subset_sizes.p1|int}} training commands it was {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}% of its values. An encoder cannot invent any.
 - **Not done:** a larger LLM (Qwen3-1.7B) and a CUDA server with vLLM, for which a
   [script](kaggle/qwen3_1p7b_lora_vllm.py) is ready but was not run; real speech and recognition errors.
 
