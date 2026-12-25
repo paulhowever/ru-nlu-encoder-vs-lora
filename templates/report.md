@@ -45,9 +45,9 @@ The length of training on the smallest set was first set by hand. The first resu
 marking far too few slots there, a sign that it had stopped too early, which would have flattered the
 language model. So the length was then searched for every model on the development set by the same
 edge rule: doubled or halved for as long as the best one sits at an edge. The smallest set was trained
-again with the lengths found. On {{data.subset_sizes.p10|int}} commands twice the length was tried for every model; it changed
-the development score by less than two runs of one setting differ, or lowered it, so the lengths there
-stayed. The choice was made on the development set only, but the first test
+again with the lengths found. On {{data.subset_sizes.p10|int}} commands twice the length was tried for every model: exact match on
+the development set rose by 0.3 points for rubert-tiny2 and fell for the other three, so the lengths
+there stayed. The choice was made on the development set only, but the first test
 scores had been seen by then.
 
 `ai-forever/ruBert-base` is a cased model that ships without tokenizer settings. With the default
