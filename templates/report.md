@@ -45,7 +45,9 @@ The length of training on the smallest set was first set by hand. The first resu
 marking far too few slots there, a sign that it had stopped too early, which would have flattered the
 language model. So the length was then searched for every model on the development set by the same
 edge rule: doubled or halved for as long as the best one sits at an edge. The smallest set was trained
-again with the lengths found. The choice was made on the development set only, but the first test
+again with the lengths found. On {{data.subset_sizes.p10|int}} commands twice the length was tried for every model; it changed
+the development score by less than two runs of one setting differ, or lowered it, so the lengths there
+stayed. The choice was made on the development set only, but the first test
 scores had been seen by then.
 
 `ai-forever/ruBert-base` is a cased model that ships without tokenizer settings. With the default
@@ -255,7 +257,7 @@ What an invented slot looks like after full training: «песо» became «пе
   or a server under load behaves.
 - **Tuning is light.** For each model one setting was searched at a time, with one seed, on the
   development set: the learning rate on {{data.subset_sizes.p10|int}} commands and the length of training on
-  {{data.subset_sizes.p1|int}}. LoRA rank, batch size and the length of training on larger sets were set once.
+  {{data.subset_sizes.p1|int}}. LoRA rank, batch size and the length of training on the two larger sets were set once.
 - **Speed is from one laptop** with other programs open. The order of the models is clear from it;
   the exact milliseconds will differ elsewhere. All speed rows are seed 0.
 - **No real speech.** MASSIVE commands are typed translations. Recognition errors, noise and slang were
