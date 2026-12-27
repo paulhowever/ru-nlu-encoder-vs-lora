@@ -17,6 +17,7 @@ from runlu.run import (
     PREDICTIONS,
     ROOT,
     RUNS,
+    SERVER_TRAINING,
     SWEEPS,
     read_predictions,
     score_part,
@@ -33,8 +34,10 @@ from runlu.textform import Parse
 from runlu.zeroshot import fixed_sample
 
 BENCH = ROOT / "results" / "bench"
+SERVER = ROOT / "results" / "server"
 RESULTS = ROOT / "results" / "results.json"
 LORA = "qwen3-0.6b-lora"
+LARGER = "qwen3-1.7b-lora"
 TIMED = {  # the fastest engine of each model
     "rubert-tiny2": "rubert-tiny2-onnx-int8-cpu",
     "rubert-base": "rubert-base-onnx-int8-cpu",
@@ -160,13 +163,13 @@ def build() -> dict:
     if errors.LABELS.exists():
         results["errors"] = errors.counts_or_saved(json.loads(errors.LABELS.read_text()))
     bench = {r["bench"]: r for r in _rows(BENCH)}
-    results["cost"] = {
-        k: {f: v for f, v in r.items() if f not in ("config", "test")}
-        | {m: r["test"][m] for m in METRICS}
-        for k, r in bench.items()
-    }
+    results["cost"] = {k: _cost(r) for k, r in bench.items()}
     if set(TIMED.values()) | {f"{LORA}-mps"} <= set(bench):
         results["engine_comparisons"] = _engine_comparisons(test)
+    served = [r for r in _rows(SERVER) if "bench" in r]  # not probe.json
+    if served:
+        results["server"] = {r["bench"]: _cost(r) for r in served}
+        results["server_training"] = _server_training(rows)
     results["rows"] = rows + list(bench.values())
     results["sweeps"] = [
         {
@@ -184,12 +187,38 @@ def build() -> dict:
     return results
 
 
+def _cost(row: dict) -> dict:
+    return {f: v for f, v in row.items() if f not in ("config", "test")} | {
+        m: row["test"][m] for m in METRICS
+    }
+
+
+def _server_training(rows) -> dict:
+    """The models trained again for the server, next to the same run on the laptop: dev only."""
+    first = {r["run"]: r for r in rows}
+    return {
+        r["name"]: {
+            "run": r["run"],
+            "commit": r["commit"],
+            "date": r["date"],
+            "dtype": r["config"].get("dtype", "float32"),
+            "train_seconds": r["train_seconds"],
+            "weights_sha256": r["weights_sha256"],
+            **{f"dev_{m}": r["dev"][m] for m in METRICS},
+            **{f"laptop_dev_{m}": first[r["run"]]["dev"][m] for m in METRICS},
+        }
+        for r in _rows(SERVER_TRAINING)
+    }
+
+
 def _comparisons(test, answers) -> dict:
     """Paired differences: each encoder minus Qwen with LoRA, at every share both have."""
     out: dict[str, dict] = defaultdict(dict)
     pairs = [(e, f"{LORA}-validated") for e in ENCODERS]
     pairs += [("xlm-r-base", "rubert-base"), ("rubert-base", "rubert-tiny2")]
     pairs += [(f"{LORA}-validated", LORA)]
+    pairs += [(e, f"{LARGER}-validated") for e in ENCODERS]
+    pairs += [(f"{LARGER}-validated", f"{LORA}-validated"), (f"{LARGER}-validated", LARGER)]
     for a, b in pairs:
         for share in ("p1", "p10", "p30", "p100"):
             if answers.get((a, share)) and answers.get((b, share)):

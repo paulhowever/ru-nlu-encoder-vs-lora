@@ -11,6 +11,9 @@ from runlu.render import RESULTS, ROOT
 from runlu.run import PREDICTIONS, read_predictions, score_part
 
 ROWS = json.loads(RESULTS.read_text())["rows"]
+T4_RUN = pytest.mark.skipif(
+    "server" not in json.loads(RESULTS.read_text()), reason="gpu/t4.py has not been run yet"
+)
 REQUIRED = ("model", "seed", "train_size", "commit", "device", "machine", "date", "wall_seconds")
 
 
@@ -36,12 +39,14 @@ def test_cost_rows_say_how_busy_the_machine_was():
         assert row["load_average_before"] >= 0 and row["p50_ms"] <= row["p95_ms"], row["bench"]
 
 
+@T4_RUN
 def test_the_larger_model_is_measured_with_three_seeds_on_the_full_set():
     quality = json.loads(RESULTS.read_text())["quality"]
     assert quality["qwen3-1.7b-lora"]["p100"]["seeds"] == 3
     assert "p100" in quality["qwen3-1.7b-lora-validated"]
 
 
+@T4_RUN
 def test_every_server_row_names_the_card_the_driver_and_the_versions():
     server = json.loads(RESULTS.read_text())["server"]
     assert {r["name"] for r in server.values()} == {
