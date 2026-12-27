@@ -3,7 +3,6 @@ name = "ru-nlu-encoder-vs-lora"
 version = "0.1.0"
 description = "Encoder or a small LLM with LoRA for Russian intents and slots? Measured on MASSIVE ru-RU."
 readme = "README.md"
-license = "MIT"
 requires-python = ">=3.11,<3.14"
 dependencies = [
     "accelerate",

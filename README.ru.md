@@ -119,4 +119,4 @@ make results                                 # results.json, графики, с�
 [MASSIVE](https://github.com/alexa/massive) 1.1 от Amazon (FitzGerald et al.,
 [arXiv](https://arxiv.org/abs/2204.08582)), лицензия
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Русская часть взята без изменений; её скачивает
-код, в репозитории её нет. Код под [лицензией MIT](LICENSE).
+код, в репозитории её нет.

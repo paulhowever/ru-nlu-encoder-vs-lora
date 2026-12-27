@@ -117,4 +117,4 @@ The report keeps the error reading of the original runs. The vLLM row stays as i
 [MASSIVE](https://github.com/alexa/massive) 1.1 by Amazon (FitzGerald et al.,
 [arXiv](https://arxiv.org/abs/2204.08582)), licence
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The ru-RU part is used unchanged and is
-downloaded by the code, not stored here. The code is under the [MIT licence](LICENSE).
+downloaded by the code, not stored here.
