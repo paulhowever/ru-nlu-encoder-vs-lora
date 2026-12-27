@@ -102,17 +102,23 @@ def train(
             else 0.5 * (1 + math.cos(math.pi * (s - warmup) / max(1, total - warmup)))
         ),
     )
+    # Half precision has a narrow range: without scaling, small gradients become zero.
+    scaler = torch.amp.GradScaler("cuda", enabled=cfg.get("dtype") == "float16")
     model.train()
-    step, running, peak = 0, 0.0, 0.0
+    step, running, peak, skipped = 0, 0.0, 0.0, 0
     started = time.perf_counter()
     step_seconds = []
     for epoch in range(epochs):
         for batch in length_bucketed_batches(lengths, size, rng):
             tick = time.perf_counter()
             loss = answer_loss(model, [encoded[i] for i in batch], tokenizer.pad_token_id, device)
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(params, 1.0)
-            optimizer.step()
+            scaler.step(optimizer)
+            scale = scaler.get_scale()
+            scaler.update()
+            skipped += scaler.get_scale() < scale  # an overflow: this step changed nothing
             scheduler.step()
             optimizer.zero_grad(set_to_none=True)
             running += loss.item()
@@ -137,7 +143,8 @@ def train(
                     flush=True,
                 )
                 running = 0.0
-    return {"steps": step, "train_seconds": time.perf_counter() - started, "peak_gpu_gib": peak}
+    info = {"steps": step, "train_seconds": time.perf_counter() - started, "peak_gpu_gib": peak}
+    return info | ({"skipped_steps": skipped} if scaler.is_enabled() else {})
 
 
 @torch.no_grad()

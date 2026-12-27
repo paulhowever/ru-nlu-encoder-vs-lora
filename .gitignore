@@ -14,3 +14,4 @@ __pycache__/
 .DS_Store
 results/logs/export-*.log
 results/logs/*smoke*.log
+gpu/build/

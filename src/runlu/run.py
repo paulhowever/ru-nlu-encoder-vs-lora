@@ -18,6 +18,7 @@ import yaml
 
 from runlu import data
 from runlu.data import Slot
+from runlu.machine import describe, environment
 from runlu.scoring import drop_ungrounded, score
 from runlu.textform import Parse, parse_answer
 
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "results" / "runs"
 SWEEPS = ROOT / "results" / "sweeps"
 LENGTHS = ROOT / "results" / "lengths"
+SERVER_TRAINING = ROOT / "results" / "server" / "training"
 PREDICTIONS = ROOT / "results" / "predictions"
 MODELS = Path(os.environ.get("RUNLU_MODELS", ROOT / "models"))
 
@@ -55,13 +57,13 @@ def machine() -> str:
             ["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True
         ).stdout.strip()
         return f"{chip}, {os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') >> 30} GB"
-    return f"{platform.system()} {platform.machine()}"
+    return describe(environment())
 
 
 def base_row(
     cfg: dict, fraction: float, seed: int, train_size: int, device: str, commit: str
 ) -> dict:
-    return {
+    row = {
         "run": run_name(cfg["name"], fraction, seed),
         "name": cfg["name"],
         "kind": cfg["kind"],
@@ -75,6 +77,9 @@ def base_row(
         "machine": machine(),
         "date": datetime.date.today().isoformat(),
     }
+    if platform.system() == "Linux":  # a rented machine: nobody can look at it again
+        row["environment"] = environment()
+    return row
 
 
 def write_predictions(path: Path, ids, parses, raw=None) -> None:
@@ -168,10 +173,18 @@ def main() -> None:
     parser.add_argument("--no-write", action="store_true", help="print the scores only")
     parser.add_argument("--sweep-lr", type=float, help="tuning run: this rate, scored on dev only")
     parser.add_argument("--sweep-epochs", type=int, help="tuning run: this length, dev only")
+    parser.add_argument(
+        "--server",
+        action="store_true",
+        help="train a measured model again for the server table: dev only, a row of its own",
+    )
+    parser.add_argument("--dtype", help="override the config, e.g. float16 on a card without bf16")
     parser.add_argument("--keep-weights", action="store_true", help="keep them below 100% too")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text())
+    if args.dtype:
+        cfg["dtype"] = args.dtype
     name = run_name(cfg["name"], args.fraction, args.seed)
     rows, keep_answers = RUNS, not args.no_write
     if args.sweep_lr:
@@ -180,6 +193,8 @@ def main() -> None:
     if args.sweep_epochs:
         args.epochs, args.parts = args.sweep_epochs, "dev"
         name, rows, keep_answers = f"{name}-ep{args.sweep_epochs}", LENGTHS, False
+    if args.server:
+        args.parts, rows, keep_answers = "dev", SERVER_TRAINING, False
     epochs = None if cfg["kind"] == "tfidf" else args.epochs or epochs_for(cfg, args.fraction)
     if not args.no_write and already_done(rows / f"{name}.json", cfg, epochs):
         print(f"{name}: already done")

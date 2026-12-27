@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from runlu import data
+from runlu.machine import gpu_memory_used_gib
 from runlu.run import ROOT, base_row, current_commit, score_part, write_predictions
 from runlu.scoring import drop_ungrounded
 from runlu.textform import parse_answer
@@ -54,7 +55,11 @@ def swap_used_mb() -> float | None:
 
 
 def peak_footprint_gib() -> float | None:
-    """Lifetime peak of the process footprint on macOS; it includes Metal buffers."""
+    """Lifetime peak of the process: on macOS with Metal buffers, on Linux resident memory only."""
+    if sys.platform == "linux":
+        import resource
+
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20
     if sys.platform != "darwin":
         return None
     # struct rusage_info_v4: a 16-byte uuid, then uint64 fields;
@@ -265,6 +270,7 @@ def main() -> None:
     parser.add_argument("--name", required=True, help="name of the row, e.g. xlm-r-base-mps")
     parser.add_argument("--device", default="mps")
     parser.add_argument("--singles", type=int, default=300)
+    parser.add_argument("--out", type=Path, default=BENCH, help="folder of the row")
     parser.add_argument("--limit", type=int, help="part of test only, print, write nothing")
     args = parser.parse_args()
     commit = current_commit(allow_dirty=bool(args.limit))
@@ -298,6 +304,7 @@ def main() -> None:
         "swap_used_mb_before": swap_before,
         "swapped_in_pages_while_measuring": swapins,
         "peak_memory_gib": peak_footprint_gib(),
+        **({"gpu_memory_used_gib": gpu_memory_used_gib()} if args.device == "cuda" else {}),
         "weights_mb": sum(w.stat().st_size for w in engine.weights) / 1e6,
         "weights_sha256": [data.sha256(w) for w in engine.weights],
         **result,
@@ -311,8 +318,10 @@ def main() -> None:
         [u.id for u in test],
         answers,
     )
-    BENCH.mkdir(parents=True, exist_ok=True)
-    (BENCH / f"{args.name}.json").write_text(json.dumps(row, ensure_ascii=False, indent=2) + "\n")
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / f"{args.name}.json").write_text(
+        json.dumps(row, ensure_ascii=False, indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":

@@ -36,6 +36,30 @@ def test_cost_rows_say_how_busy_the_machine_was():
         assert row["load_average_before"] >= 0 and row["p50_ms"] <= row["p95_ms"], row["bench"]
 
 
+def test_the_larger_model_is_measured_with_three_seeds_on_the_full_set():
+    quality = json.loads(RESULTS.read_text())["quality"]
+    assert quality["qwen3-1.7b-lora"]["p100"]["seeds"] == 3
+    assert "p100" in quality["qwen3-1.7b-lora-validated"]
+
+
+def test_every_server_row_names_the_card_the_driver_and_the_versions():
+    server = json.loads(RESULTS.read_text())["server"]
+    assert {r["name"] for r in server.values()} == {
+        "rubert-tiny2",
+        "rubert-base",
+        "xlm-r-base",
+        "qwen3-0.6b-lora",
+        "qwen3-1.7b-lora",
+    }
+    for row in server.values():
+        env = row["environment"]
+        assert env["gpu"] == "Tesla T4" and env["driver"] and env["cpu"] and row["date"]
+        engine = {"lora-vllm": "vllm", "encoder-onnx-int8": "onnxruntime"}
+        assert env["versions"][engine.get(row["engine"], "torch")]
+        assert row["p50_ms"] <= row["p95_ms"] and row["single_requests"] == 300
+    assert len({r["machine"] for r in server.values()}) == 1, "one machine for the whole table"
+
+
 def test_no_weights_and_no_dataset_in_git():
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout
     assert not re.findall(r".*\.(?:safetensors|bin|gguf|onnx|tar\.gz)$", files, flags=re.M)
