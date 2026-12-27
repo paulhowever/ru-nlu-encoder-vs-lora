@@ -1,4 +1,4 @@
-# A larger model, trained on a Colab T4 by gpu/t4.py. float16, because a T4 has no bfloat16.
+# A larger model for gpu/t4.py. NOT TRAINED YET. float16, because a T4 has no bfloat16.
 name: qwen3-1.7b-lora
 kind: lora
 model: Qwen/Qwen3-1.7B

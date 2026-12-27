@@ -7,47 +7,64 @@
 пишет ответ текстом. Здесь измерено, когда второй путь оправдан: точность, объём разметки, задержка,
 память и выдуманные значения. Данные открытые: русская часть MASSIVE.
 
-**Ответ: только когда размеченных команд совсем мало.** На {{data.subset_sizes.p1|int}} командах LoRA заметно
-впереди. На {{data.subset_sizes.p10|int}} её преимущество над лучшим энкодером около одного пункта, а на всех {{data.subset_sizes.p100|int}} его уже нет. При
-этом энкодер отвечает за {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс на процессоре, а LLM за {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс на GPU.
+**Ответ: только когда размеченных команд совсем мало.** На {{data.subset_sizes.p1|int}} командах LoRA заметно впереди, на
+{{data.subset_sizes.p10|int}} её отрыв от лучшего энкодера около пункта и уже не доказан, а на всех {{data.subset_sizes.p100|int}} его уже нет. При этом энкодер во много
+раз быстрее, даже на той же видеокарте.
 
-| Все обучающие данные | Точность намерения, % | F1 по слотам, % | Точное совпадение, % | Самый быстрый движок | Один запрос, медиана | Точное совпадение в нём, % | Пик памяти |
-|---|---|---|---|---|---|---|---|
-| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.xlm-r-base-onnx-int8-cpu.exact_match|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
-| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.rubert-base-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
-| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.rubert-tiny2-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
-| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} | MLX 4-bit, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс | {{cost.qwen3-0.6b-lora-mlx-4bit.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} ГиБ |
+| Точное совпадение, %, по числу обучающих команд | {{data.subset_sizes.p1|int}} | {{data.subset_sizes.p10|int}} | {{data.subset_sizes.p30|int}} | {{data.subset_sizes.p100|int}} |
+|---|---|---|---|---|
+| XLM-R base | {{quality.xlm-r-base.p1.exact_match.mean|pct}} | {{quality.xlm-r-base.p10.exact_match.mean|pct}} | {{quality.xlm-r-base.p30.exact_match.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
+| ruBert-base | {{quality.rubert-base.p1.exact_match.mean|pct}} | {{quality.rubert-base.p10.exact_match.mean|pct}} | {{quality.rubert-base.p30.exact_match.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} |
+| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p30.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} |
 
-Качество: среднее по запускам обучения с разными seed, {{quality.xlm-r-base.p100.seeds|int}} на каждый
-энкодер и {{quality.qwen3-0.6b-lora.p100.seeds|int}} на LoRA. Последние четыре столбца: один seed и один
-ноутбук, {{cost.rubert-base-cpu.machine|text}}. Точное совпадение там измерено заново, потому что самые
-быстрые движки работают со сжатыми весами. Все движки есть в
-[отчёте](docs/report.md#cost-of-one-request) (на английском). В скобках ниже: интервалы по выбору
-тестовых команд.
+Точное совпадение: верны и намерение, и все слоты. Каждое число — среднее по
+{{quality.xlm-r-base.p100.seeds|int}} обучениям с разными seed, проверка на {{data.test|int}} тестовых командах.
 
-- **Точность.** Разность точного совпадения ruBert-base и LoRA:
-  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} п. п.
-  [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}], XLM-R и LoRA:
-  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} п. п.
-  [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]. Такую разницу этот тест не различает.
-  В самых быстрых движках ruBert-base впереди, потому что LoRA теряет точность на четырёхбитных весах:
-  разность {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] п. п.
-- **LoRA выигрывает, когда разметки мало.** На {{data.subset_sizes.p1|int}} обучающих командах у неё
-  {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% точных совпадений, у лучшего энкодера, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. На {{data.subset_sizes.p10|int}} команде
-  разность ruBert-base и LoRA {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п., XLM-R и LoRA {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п.
-- **Выдуманные значения.** {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} из
-  {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} значений слотов, которые написала LoRA, в команде
-  нет. Их отсекает короткая проверка в коде. При
-  {{data.subset_sizes.p1|int}} обучающих командах таких значений было {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}%. Энкодер выдумать значение не может.
-- **Не сделано:** LLM крупнее (Qwen3-1.7B) и сервер с CUDA и vLLM. [Скрипт](kaggle/qwen3_1p7b_lora_vllm.py)
-  готов, но не запускался. Живая речь и ошибки распознавания не проверялись. Широкого подбора настроек
-  не было: искали только скорость обучения и, для самого малого набора, длину обучения, с одним seed.
+**Цена одного запроса** на одном ноутбуке ({{cost.rubert-base-cpu.machine|text}}):
 
-План выбран после пробного замера: обучение LoRA уложилось в лимит времени, поэтому выполнен план A,
-полный, с {{quality.qwen3-0.6b-lora.p100.seeds|int}} seed для LoRA. Это личный проект, сделанный в
-декабре 2026 на открытых данных.
+| Модель | Движок | Медиана | 95-й перцентиль | Точное совпадение, % | Пик памяти |
+|---|---|---|---|---|---|
+| ruBert-base | ONNX int8, CPU | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.rubert-base-onnx-int8-cpu.p95_ms|ms}} мс | {{cost.rubert-base-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
+| ruBert-base | PyTorch, GPU | {{cost.rubert-base-mps.p50_ms|ms}} мс | {{cost.rubert-base-mps.p95_ms|ms}} мс | {{cost.rubert-base-mps.exact_match|pct}} | {{cost.rubert-base-mps.peak_memory_gib|gib}} ГиБ |
+| XLM-R base | ONNX int8, CPU | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.xlm-r-base-onnx-int8-cpu.p95_ms|ms}} мс | {{cost.xlm-r-base-onnx-int8-cpu.exact_match|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
+| rubert-tiny2 | ONNX int8, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} мс | {{cost.rubert-tiny2-onnx-int8-cpu.p95_ms|ms}} мс | {{cost.rubert-tiny2-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} ГиБ |
+| Qwen3-0.6B + LoRA | MLX 4-bit, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} мс | {{cost.qwen3-0.6b-lora-mlx-4bit.p95_ms|ms}} мс | {{cost.qwen3-0.6b-lora-mlx-4bit.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} ГиБ |
+| Qwen3-0.6B + LoRA | PyTorch, GPU | {{cost.qwen3-0.6b-lora-mps.p50_ms|ms}} мс | {{cost.qwen3-0.6b-lora-mps.p95_ms|ms}} мс | {{cost.qwen3-0.6b-lora-mps.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mps.peak_memory_gib|gib}} ГиБ |
+
+- **Когда разметки мало, впереди LoRA.** Разность точного совпадения лучшего энкодера и LoRA:
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p1.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p1.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p1.exact_match.high|pp}}] п. п. на {{data.subset_sizes.p1|int}} командах (XLM-R) и
+  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] п. п. на {{data.subset_sizes.p10|int}} (ruBert-base).
+- **На той же видеокарте энкодер всё равно быстрее.** В PyTorch ruBert-base отвечает за
+  {{cost.rubert-base-mps.p50_ms|ms}} мс, LoRA за {{cost.qwen3-0.6b-lora-mps.p50_ms|ms}} мс. Энкодер читает команду один раз, а LLM пишет ответ
+  токен за токеном. На процессоре ruBert-base хватает {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} мс.
+- **На всех данных разницы в точности не видно.** Разность точного совпадения ruBert-base и LoRA:
+  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}] п. п., XLM-R и LoRA:
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}] п. п.
+- **Ускорение LLM стоит точности.** Самый быстрый её движок работает с четырёхбитными весами, и там
+  ruBert-base впереди: разность {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] п. п.
+- **LLM может выдумать значение слота, энкодер не может.** После полного обучения в команде не было
+  {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} из {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} значений, после обучения на {{data.subset_sizes.p1|int}} командах — {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}%. Их убирает
+  короткая проверка в коде.
+
+В скобках бутстрэп-интервалы по выбору тестовых команд. Таблица цены снята на одном seed.
+
+**Где кончаются эти выводы.** Они об одной маленькой LLM, Qwen3-0.6B, и об одном ноутбуке. Модель крупнее
+и сервер с картой NVIDIA не измерены; [подробнее об ограничениях](#ограничения).
+
+Личный проект, декабрь 2026, открытые данные.
 
 <!-- first screen ends -->
+
+## Все метрики на полном обучающем наборе
+
+| Модель | Точность намерения, % | F1 по слотам, % | Точное совпадение, % |
+|---|---|---|---|
+| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
+| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} |
+| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} |
+| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} |
+
+Интервалы, все движки и разбор пятидесяти ошибок есть в [отчёте](docs/report.md) (на английском).
 
 ## Сколько нужно разметки
 
@@ -113,6 +130,18 @@ make results                                 # results.json, графики, с�
 | `results/predictions/` | ответы всех запусков, по ним можно пересчитать метрики |
 | `src/runlu/scoring.py` | один подсчёт метрик для всех моделей |
 | [MODEL_CARD.md](MODEL_CARD.md) | описание адаптера LoRA; веса не опубликованы |
+
+## Ограничения
+
+- **LLM крупнее не обучалась.** Qwen3-1.7B может оказаться точнее, когда разметки мало, но насколько,
+  отсюда не видно. На той же машине она, скорее всего, будет медленнее маленькой.
+- **Сервер с NVIDIA не измерен.** Всё время снято на одном ноутбуке, запросы шли по одному. Порядок
+  моделей по нему ясен, а точные миллисекунды на другой машине будут другими.
+- Код для обоих замеров написан: [gpu/t4.py](gpu/t4.py) обучает Qwen3-1.7B и замеряет все модели на одной
+  T4. Он прошёл репетицию на подставных результатах, но на карте не запускался, и чисел из него здесь нет.
+- **Живой речи не было.** Команды MASSIVE — набранный текст; ошибки распознавания и шум не проверялись.
+- **Подбор настроек узкий.** Искали только скорость обучения и, для самого малого набора, длину обучения,
+  с одним seed.
 
 ## Данные и лицензии
 

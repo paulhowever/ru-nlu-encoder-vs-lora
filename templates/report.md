@@ -268,9 +268,9 @@ What an invented slot looks like after full training: «песо» became «пе
 
 ## What was not done
 
-- **A larger LLM and a CUDA server.** `kaggle/qwen3_1p7b_lora_vllm.py` trains Qwen3-1.7B with LoRA and
-  measures vLLM on a CUDA card. It was written and never run, so nothing here says how a larger model
-  or a server under load behaves.
+- **A larger LLM and an NVIDIA server.** `gpu/t4.py` trains Qwen3-1.7B with LoRA and times every model on
+  one T4. It was rehearsed on stand-in results and has never run on a card, so nothing here says how a
+  larger model or a server under load behaves.
 - **Tuning is light.** For each model one setting was searched at a time, with one seed, on the
   development set: the learning rate on {{data.subset_sizes.p10|int}} commands and the length of training on
   {{data.subset_sizes.p1|int}}. LoRA rank, batch size and the length of training on the two larger sets were set once.

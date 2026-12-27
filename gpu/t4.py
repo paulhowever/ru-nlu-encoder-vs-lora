@@ -1,5 +1,7 @@
 """Qwen3-1.7B + LoRA and the server latency table on one NVIDIA T4, in Google Colab.
 
+NOT RUN YET on a card: rehearsed on stand-in results only.
+
     python t4.py trial   # install, time a few training steps, take one model as far as vLLM
     python t4.py run     # everything else, in the order of what must not be lost
     python t4.py pack    # the results so far, at any moment

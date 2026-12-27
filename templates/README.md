@@ -7,45 +7,64 @@ A voice assistant turns «разбуди меня в пять утра» into an
 writes the answer as text. This project measures when the second one is worth it: accuracy, labelled
 data, latency, memory and invented values, on the Russian part of the open MASSIVE dataset.
 
-**Answer: only when labelled commands are very few.** With {{data.subset_sizes.p1|int}} of them LoRA is clearly
-ahead. With {{data.subset_sizes.p10|int}} its lead over the best encoder is about a point, and with all {{data.subset_sizes.p100|int}} it is gone. Meanwhile the
-encoder answers in {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms on a CPU, and the LLM needs {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms on a GPU.
+**Answer: only when labelled commands are very few.** With {{data.subset_sizes.p1|int}} of them LoRA is clearly ahead, with
+{{data.subset_sizes.p10|int}} its lead over the better encoder is about a point and no longer certain, and with all {{data.subset_sizes.p100|int}} it is gone. The encoder is also many times
+faster, even on the same GPU.
 
-| Full training set | Intent accuracy, % | Slot F1, % | Exact match, % | Fastest engine | One request, median | Exact match there, % | Peak memory |
-|---|---|---|---|---|---|---|---|
-| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} ms | {{cost.xlm-r-base-onnx-int8-cpu.exact_match|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
-| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms | {{cost.rubert-base-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
-| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} | ONNX int8, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} ms | {{cost.rubert-tiny2-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
-| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} | MLX 4-bit, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms | {{cost.qwen3-0.6b-lora-mlx-4bit.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} GiB |
+| Exact match, %, by training commands | {{data.subset_sizes.p1|int}} | {{data.subset_sizes.p10|int}} | {{data.subset_sizes.p30|int}} | {{data.subset_sizes.p100|int}} |
+|---|---|---|---|---|
+| XLM-R base | {{quality.xlm-r-base.p1.exact_match.mean|pct}} | {{quality.xlm-r-base.p10.exact_match.mean|pct}} | {{quality.xlm-r-base.p30.exact_match.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
+| ruBert-base | {{quality.rubert-base.p1.exact_match.mean|pct}} | {{quality.rubert-base.p10.exact_match.mean|pct}} | {{quality.rubert-base.p30.exact_match.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} |
+| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p10.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p30.exact_match.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} |
 
-Quality is the mean of {{quality.xlm-r-base.p100.seeds|int}} training seeds for each encoder and
-{{quality.qwen3-0.6b-lora.p100.seeds|int}} for LoRA. The last four columns are one seed on one laptop, {{cost.rubert-base-cpu.machine|text}};
-the exact match is measured again there, because the fastest engines use smaller weights. All engines
-are in the [report](docs/report.md#cost-of-one-request). Brackets below are intervals over the choice of test
-commands.
+Exact match means that the intent and every slot are right. Each number is the mean of
+{{quality.xlm-r-base.p100.seeds|int}} training seeds on {{data.test|int}} test commands.
 
-- **Accuracy:** ruBert-base minus LoRA in exact match is
-  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} points
-  [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}], XLM-R minus LoRA
-  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}}
-  [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}]: no difference this test set can show.
-  In the fastest engines ruBert-base is ahead, because four-bit weights cost LoRA accuracy: the
-  difference is {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}].
-- **Little data is where LoRA wins:** with {{data.subset_sizes.p1|int}} training commands it gets
-  {{quality.qwen3-0.6b-lora-validated.p1.exact_match.mean|pct}}% exact match and the best encoder, XLM-R, {{quality.xlm-r-base.p1.exact_match.mean|pct}}%. With {{data.subset_sizes.p10|int}}, ruBert-base
-  minus LoRA is {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] points and XLM-R minus LoRA {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}].
-- **Invented values:** LoRA wrote {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} slot values out of
-  {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} that are not in the command. A few lines of code
-  catch them. With {{data.subset_sizes.p1|int}} training commands it was {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}% of its values. An encoder cannot invent any.
-- **Not done:** a larger LLM (Qwen3-1.7B) and a CUDA server with vLLM, for which a
-  [script](kaggle/qwen3_1p7b_lora_vllm.py) is ready but was not run; real speech and recognition errors; a wide search of settings (only the
-  learning rate and, on the smallest set, the length of training were searched, with one seed).
+**The price of one request**, on one laptop ({{cost.rubert-base-cpu.machine|text}}):
 
-Training was planned after a timed trial: LoRA fitted into the time limit, so plan A was used, the full
-one with {{quality.qwen3-0.6b-lora.p100.seeds|int}} LoRA seeds. This is a personal project of
-December 2026 on open data.
+| Model | Engine | Median | 95th percentile | Exact match, % | Peak memory |
+|---|---|---|---|---|---|
+| ruBert-base | ONNX int8, CPU | {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms | {{cost.rubert-base-onnx-int8-cpu.p95_ms|ms}} ms | {{cost.rubert-base-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-base-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
+| ruBert-base | PyTorch, GPU | {{cost.rubert-base-mps.p50_ms|ms}} ms | {{cost.rubert-base-mps.p95_ms|ms}} ms | {{cost.rubert-base-mps.exact_match|pct}} | {{cost.rubert-base-mps.peak_memory_gib|gib}} GiB |
+| XLM-R base | ONNX int8, CPU | {{cost.xlm-r-base-onnx-int8-cpu.p50_ms|ms}} ms | {{cost.xlm-r-base-onnx-int8-cpu.p95_ms|ms}} ms | {{cost.xlm-r-base-onnx-int8-cpu.exact_match|pct}} | {{cost.xlm-r-base-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
+| rubert-tiny2 | ONNX int8, CPU | {{cost.rubert-tiny2-onnx-int8-cpu.p50_ms|ms}} ms | {{cost.rubert-tiny2-onnx-int8-cpu.p95_ms|ms}} ms | {{cost.rubert-tiny2-onnx-int8-cpu.exact_match|pct}} | {{cost.rubert-tiny2-onnx-int8-cpu.peak_memory_gib|gib}} GiB |
+| Qwen3-0.6B + LoRA | MLX 4-bit, GPU | {{cost.qwen3-0.6b-lora-mlx-4bit.p50_ms|ms}} ms | {{cost.qwen3-0.6b-lora-mlx-4bit.p95_ms|ms}} ms | {{cost.qwen3-0.6b-lora-mlx-4bit.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mlx-4bit.peak_memory_gib|gib}} GiB |
+| Qwen3-0.6B + LoRA | PyTorch, GPU | {{cost.qwen3-0.6b-lora-mps.p50_ms|ms}} ms | {{cost.qwen3-0.6b-lora-mps.p95_ms|ms}} ms | {{cost.qwen3-0.6b-lora-mps.exact_match|pct}} | {{cost.qwen3-0.6b-lora-mps.peak_memory_gib|gib}} GiB |
+
+- **With few labels LoRA is ahead.** The better encoder minus LoRA in exact match is
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p1.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p1.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p1.exact_match.high|pp}}] points on {{data.subset_sizes.p1|int}} commands (XLM-R) and
+  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p10.exact_match.high|pp}}] on {{data.subset_sizes.p10|int}} (ruBert-base).
+- **On the same GPU the encoder is still faster.** In PyTorch ruBert-base answers in
+  {{cost.rubert-base-mps.p50_ms|ms}} ms and LoRA in {{cost.qwen3-0.6b-lora-mps.p50_ms|ms}} ms. An encoder reads the command once; the LLM
+  writes its answer token by token. On a CPU ruBert-base needs only {{cost.rubert-base-onnx-int8-cpu.p50_ms|ms}} ms.
+- **With all the data the test shows no difference in accuracy.** ruBert-base minus LoRA in exact match is
+  {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} [{{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.rubert-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}] points, XLM-R minus LoRA
+  {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.difference|pp}} [{{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.low|pp}}, {{comparisons.xlm-r-base_minus_qwen3-0.6b-lora-validated.p100.exact_match.high|pp}}].
+- **Speeding up the LLM costs accuracy.** Its fastest engine uses four-bit weights, and there ruBert-base
+  is ahead: the difference is {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.difference|pp}} [{{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.low|pp}}, {{engine_comparisons.rubert-base-onnx-int8-cpu_minus_qwen3-0.6b-lora-mlx-4bit.exact_match.high|pp}}] points.
+- **The LLM can invent a slot value, a tagger cannot.** After full training {{quality.qwen3-0.6b-lora.p100.invented_slots|int}} of
+  {{quality.qwen3-0.6b-lora.p100.predicted_slots|int}} values were not in the command; after {{data.subset_sizes.p1|int}} commands it was {{quality.qwen3-0.6b-lora.p1.invented_share|pct}}%. A short
+  check in code removes them.
+
+Brackets are bootstrap intervals over the choice of test commands. The price table is one seed.
+
+**Where these conclusions end.** They are about one small LLM, Qwen3-0.6B, on one laptop. A larger model
+and a server with an NVIDIA card were not measured; [more on the limits](#limits).
+
+A personal project of December 2026 on open data.
 
 <!-- first screen ends -->
+
+## All scores on the full training set
+
+| Model | Intent accuracy, % | Slot F1, % | Exact match, % |
+|---|---|---|---|
+| XLM-R base | {{quality.xlm-r-base.p100.intent_accuracy.mean|pct}} | {{quality.xlm-r-base.p100.slot_f1.mean|pct}} | {{quality.xlm-r-base.p100.exact_match.mean|pct}} |
+| ruBert-base | {{quality.rubert-base.p100.intent_accuracy.mean|pct}} | {{quality.rubert-base.p100.slot_f1.mean|pct}} | {{quality.rubert-base.p100.exact_match.mean|pct}} |
+| rubert-tiny2 | {{quality.rubert-tiny2.p100.intent_accuracy.mean|pct}} | {{quality.rubert-tiny2.p100.slot_f1.mean|pct}} | {{quality.rubert-tiny2.p100.exact_match.mean|pct}} |
+| Qwen3-0.6B + LoRA | {{quality.qwen3-0.6b-lora-validated.p100.intent_accuracy.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.slot_f1.mean|pct}} | {{quality.qwen3-0.6b-lora-validated.p100.exact_match.mean|pct}} |
+
+Intervals, every engine and fifty errors read one by one are in the [report](docs/report.md).
 
 ## How much labelled data
 
@@ -111,6 +130,18 @@ The report keeps the error reading of the original runs. The vLLM row stays as i
 | `results/predictions/` | the answers of every run, so the scores can be computed again |
 | `src/runlu/scoring.py` | the one scorer used for every model |
 | [MODEL_CARD.md](MODEL_CARD.md) | the LoRA adapter; its weights are not published |
+
+## Limits
+
+- **A larger LLM was not trained.** Qwen3-1.7B may be more accurate with little data, and nothing here
+  says by how much. Expect it to be slower than the small one on the same machine.
+- **No NVIDIA server was measured.** All times are from one laptop, one request at a time. The order of
+  the models is clear from it; the exact milliseconds will differ elsewhere.
+- The code for both is written: [gpu/t4.py](gpu/t4.py) trains Qwen3-1.7B and times every model on one
+  T4. It was rehearsed on stand-in results and has never run on a card, so no number here comes from it.
+- **No real speech.** MASSIVE commands are typed text; recognition errors and noise were not tested.
+- **Light tuning.** Only the learning rate and, on the smallest set, the length of training were
+  searched, with one seed.
 
 ## Data and licences
 

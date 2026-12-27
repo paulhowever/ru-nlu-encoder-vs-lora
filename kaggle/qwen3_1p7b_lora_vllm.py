@@ -1,6 +1,6 @@
 """Second stage, on a Kaggle T4: Qwen3-1.7B + LoRA with 3 seeds, then vLLM on CUDA.
 
-NOT RUN YET. No number in this repository comes from this script.
+NOT RUN, and replaced by gpu/t4.py. No number in this repository comes from this script.
 
 How to run: a notebook with a T4 and internet on, this file as the only cell. The repository
 must be readable from there (public, or attached as a dataset and named in RUNLU_SOURCE).
